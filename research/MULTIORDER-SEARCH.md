@@ -1,0 +1,9 @@
+# Multi-order four-prime search
+
+RTX 4060 Ti nondivisor report: 1,000,000 sampled sets over all 44 size classes left by the prime-power sieve in Z_720. All sampled signatures were ruled nonspectral; 15,526 distinct (size,zero-signature) combinations, 19,362 independent reference audits, zero unknowns or counterexamples, 49.393 seconds. This does not exhaust the 44 sizes. The summary and losslessly compressed signature table preserve the decisions and counts; the uploaded full report retains representative sets. Decode the table with Python base64.b64decode and gzip.decompress; rows are [size:orders,count,state,nodes].
+
+Next expand to Z_1260 (2^2*3^2*5*7), Z_1680 (2^4*3*5*7), Z_2520 (2^3*3^2*5*7), with 27, 23, 23 selected nondivisor sizes respectively. Sizes are 20–160 and contain only ambient prime factors, after the rigorous prime-power sieve. This deliberately focuses on 73 size/order pairs; it does not claim exhaustive cardinality coverage or that these orders are open in the literature. The 64-bit integer Fourier signature kernel precomputes exact cyclotomic remainders, bounds signed int32 coefficient sums and independently audits the exact CPU solver. The same three candidate families are used with group-specific structured seeds. The extended reference solver permits N<=2520, and every unique (N,m,zero signature) is checked. Budget exhaustion is unknown.
+
+CPU pilot: 3,000 trials, 1,889 distinct cases, zero spectral witnesses or unknowns; 64-bit signatures validated against independent exact algebra on all three groups. CUDA kernel hardware validation occurs in the user run. Next run targets 3,000,000 sampled patterns, one million per order; pilot seed overlaps the default run. No claim of new theorem or global proof.
+
+Related partial results: Łaba and Londner, *Splitting for Integer Tilings*, https://arxiv.org/abs/2407.11374 .
