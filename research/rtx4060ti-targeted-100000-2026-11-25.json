@@ -1,0 +1,72 @@
+{
+  "n": 720,
+  "seed": 20261128,
+  "requested": 100000,
+  "backend": "cuda",
+  "device": "NVIDIA GeForce RTX 4060 Ti",
+  "verifier": "exact clique with greedy coloring",
+  "budget": 100000,
+  "batch_size": 100,
+  "generated": 100000,
+  "by_family": {
+    "mixed30": {
+      "tested": 20000,
+      "screened_both_no": 0,
+      "exact_both_yes": 0,
+      "exact_both_no": 20000,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "missing_t2": 0,
+      "tiling_t2_candidate": 0,
+      "aperiodic_tiles_with_aperiodic_witness": 0
+    },
+    "mixed31": {
+      "tested": 20000,
+      "screened_both_no": 0,
+      "exact_both_yes": 0,
+      "exact_both_no": 20000,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "missing_t2": 0,
+      "tiling_t2_candidate": 0,
+      "aperiodic_tiles_with_aperiodic_witness": 0
+    },
+    "switched-low": {
+      "tested": 20000,
+      "screened_both_no": 19687,
+      "exact_both_yes": 148,
+      "exact_both_no": 19852,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "missing_t2": 19852,
+      "tiling_t2_candidate": 0,
+      "aperiodic_tiles_with_aperiodic_witness": 0
+    },
+    "switched-high": {
+      "tested": 20000,
+      "screened_both_no": 0,
+      "exact_both_yes": 148,
+      "exact_both_no": 19852,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "missing_t2": 19852,
+      "tiling_t2_candidate": 0,
+      "aperiodic_tiles_with_aperiodic_witness": 0
+    },
+    "control": {
+      "tested": 20000,
+      "screened_both_no": 0,
+      "exact_both_yes": 20000,
+      "exact_both_no": 0,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "missing_t2": 0,
+      "tiling_t2_candidate": 0,
+      "aperiodic_tiles_with_aperiodic_witness": 0
+    }
+  },
+  "counterexamples": [],
+  "t2_tile_candidates": [],
+  "inconclusive_examples": [],
+  "elapsed_seconds": 162.056
+}
