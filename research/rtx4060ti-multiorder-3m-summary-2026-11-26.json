@@ -1,0 +1,570 @@
+{
+  "requested": 3000000,
+  "generated": 3000000,
+  "backend": "cuda",
+  "device": "NVIDIA GeForce RTX 4060 Ti",
+  "seed": 20261205,
+  "orders": [
+    {
+      "n": 1260,
+      "eligible_nondivisor_sizes": 126,
+      "rigorously_excluded_nondivisor_sizes": 1098,
+      "target_sizes": [
+        24,
+        25,
+        27,
+        32,
+        40,
+        48,
+        49,
+        50,
+        54,
+        56,
+        64,
+        72,
+        75,
+        80,
+        81,
+        96,
+        98,
+        100,
+        108,
+        112,
+        120,
+        125,
+        128,
+        135,
+        144,
+        147,
+        150
+      ],
+      "tested": 1000000,
+      "proven_not_spectral": 1000000,
+      "inconclusive": 0,
+      "distinct_cases": 28181,
+      "by_size": {
+        "24": {
+          "tested": 37038,
+          "proven_not_spectral": 37038,
+          "inconclusive": 0,
+          "signatures": 889
+        },
+        "25": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 222
+        },
+        "27": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 427
+        },
+        "32": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 514
+        },
+        "40": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 920
+        },
+        "48": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 1098
+        },
+        "49": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 404
+        },
+        "50": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 813
+        },
+        "54": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 1135
+        },
+        "56": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 1059
+        },
+        "64": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 770
+        },
+        "72": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 1481
+        },
+        "75": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 878
+        },
+        "80": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 1195
+        },
+        "81": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 784
+        },
+        "96": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 1303
+        },
+        "98": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 1079
+        },
+        "100": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 1254
+        },
+        "108": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 1599
+        },
+        "112": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 1276
+        },
+        "120": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 1897
+        },
+        "125": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 714
+        },
+        "128": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 926
+        },
+        "135": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 1238
+        },
+        "144": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 1613
+        },
+        "147": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 1048
+        },
+        "150": {
+          "tested": 37037,
+          "proven_not_spectral": 37037,
+          "inconclusive": 0,
+          "signatures": 1645
+        }
+      }
+    },
+    {
+      "n": 1680,
+      "eligible_nondivisor_sizes": 134,
+      "rigorously_excluded_nondivisor_sizes": 1506,
+      "target_sizes": [
+        25,
+        27,
+        32,
+        36,
+        45,
+        49,
+        50,
+        54,
+        63,
+        64,
+        72,
+        75,
+        81,
+        90,
+        96,
+        98,
+        100,
+        108,
+        126,
+        128,
+        144,
+        150,
+        160
+      ],
+      "tested": 1000000,
+      "proven_not_spectral": 1000000,
+      "inconclusive": 0,
+      "distinct_cases": 28705,
+      "by_size": {
+        "25": {
+          "tested": 43479,
+          "proven_not_spectral": 43479,
+          "inconclusive": 0,
+          "signatures": 258
+        },
+        "27": {
+          "tested": 43479,
+          "proven_not_spectral": 43479,
+          "inconclusive": 0,
+          "signatures": 282
+        },
+        "32": {
+          "tested": 43479,
+          "proven_not_spectral": 43479,
+          "inconclusive": 0,
+          "signatures": 1041
+        },
+        "36": {
+          "tested": 43479,
+          "proven_not_spectral": 43479,
+          "inconclusive": 0,
+          "signatures": 1291
+        },
+        "45": {
+          "tested": 43479,
+          "proven_not_spectral": 43479,
+          "inconclusive": 0,
+          "signatures": 680
+        },
+        "49": {
+          "tested": 43479,
+          "proven_not_spectral": 43479,
+          "inconclusive": 0,
+          "signatures": 435
+        },
+        "50": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 997
+        },
+        "54": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1020
+        },
+        "63": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 797
+        },
+        "64": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1278
+        },
+        "72": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1686
+        },
+        "75": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 848
+        },
+        "81": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 629
+        },
+        "90": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1768
+        },
+        "96": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1919
+        },
+        "98": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1289
+        },
+        "100": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1633
+        },
+        "108": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1597
+        },
+        "126": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1849
+        },
+        "128": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1468
+        },
+        "144": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 2066
+        },
+        "150": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1853
+        },
+        "160": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 2021
+        }
+      }
+    },
+    {
+      "n": 2520,
+      "eligible_nondivisor_sizes": 260,
+      "rigorously_excluded_nondivisor_sizes": 2212,
+      "target_sizes": [
+        25,
+        27,
+        32,
+        48,
+        49,
+        50,
+        54,
+        64,
+        75,
+        80,
+        81,
+        96,
+        98,
+        100,
+        108,
+        112,
+        125,
+        128,
+        135,
+        144,
+        147,
+        150,
+        160
+      ],
+      "tested": 1000000,
+      "proven_not_spectral": 1000000,
+      "inconclusive": 0,
+      "distinct_cases": 38354,
+      "by_size": {
+        "25": {
+          "tested": 43479,
+          "proven_not_spectral": 43479,
+          "inconclusive": 0,
+          "signatures": 321
+        },
+        "27": {
+          "tested": 43479,
+          "proven_not_spectral": 43479,
+          "inconclusive": 0,
+          "signatures": 621
+        },
+        "32": {
+          "tested": 43479,
+          "proven_not_spectral": 43479,
+          "inconclusive": 0,
+          "signatures": 1020
+        },
+        "48": {
+          "tested": 43479,
+          "proven_not_spectral": 43479,
+          "inconclusive": 0,
+          "signatures": 2002
+        },
+        "49": {
+          "tested": 43479,
+          "proven_not_spectral": 43479,
+          "inconclusive": 0,
+          "signatures": 564
+        },
+        "50": {
+          "tested": 43479,
+          "proven_not_spectral": 43479,
+          "inconclusive": 0,
+          "signatures": 1223
+        },
+        "54": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1780
+        },
+        "64": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1314
+        },
+        "75": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1272
+        },
+        "80": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 2086
+        },
+        "81": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1121
+        },
+        "96": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 2351
+        },
+        "98": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1657
+        },
+        "100": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 2057
+        },
+        "108": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 2548
+        },
+        "112": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 2267
+        },
+        "125": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1082
+        },
+        "128": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1644
+        },
+        "135": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1871
+        },
+        "144": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 2876
+        },
+        "147": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 1620
+        },
+        "150": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 2634
+        },
+        "160": {
+          "tested": 43478,
+          "proven_not_spectral": 43478,
+          "inconclusive": 0,
+          "signatures": 2423
+        }
+      }
+    }
+  ],
+  "proven_not_spectral": 3000000,
+  "inconclusive": 0,
+  "counterexamples": [],
+  "distinct_cases": 95240,
+  "reference_audits": 101033,
+  "note": "Four-prime search, targeted sizes only. Sampling can repeat. Integer Fourier signatures computed exactly and audited; distinct (order,size,signature) clique decisions cached. Nondivisor spectral witnesses would be counterexamples. A timeout is unresolved.",
+  "elapsed_seconds": 697.883,
+  "completed_requested": true,
+  "full_report_sha256": "807838d303020b2a4350d5e404b20a4d4fff0596548ea6c31bda1502dbd63b8c",
+  "full_report_bytes": 7513301,
+  "full_report_library_url": "https://chatgpt.com/library?file_id=libfile_fde3_f-8f81d058741c8191aace5d8cbaf35aa7_afc5a41db2e08191b47c6a0af952db87&account_id=personal"
+}
