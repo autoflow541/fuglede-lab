@@ -22,3 +22,23 @@ Observation: in every tested spectral pair (Z_20 m=10, Z_30, Z_40, Z_45) all fiv
 1. Prove all |A_y| = |L_mu| = k from Lemma 1 plus a counting argument on which layer differences occur.
 2. Show each A_y is spectral in Z_36 or at least tiles it (Z_36 has Fuglede), then find a common complement (Lemma 3).
 3. m in {10,15,20,45} also fall if Tan-Zhang elimination extends to Z_{p^2}. Small-case test (10 groups, about 100,000 pairs): no violations. Unproved.
+
+## Phase 10 review (Claude, November 26, 2026)
+
+Prime-power index lemma (GPT): if N/m = p^j and (A, L) is a spectral pair in Z_N with |A| = m, then A tiles Z_N. Independent proof (Derived, complete):
+1. Write N = p^e s, p not dividing s, so m = p^(e-j) s. Let K be the set of i with Phi_(p^i) dividing P_L. Then p^|K| divides P_L(1) = m, so |K| <= e-j.
+2. Differences of A inside one coset of the Sylow p-subgroup have order p^i with i in K, so each fibre A_sigma has pairwise difference valuations in V = {e-i : i in K}. Branching only at |V| levels gives |A_sigma| <= p^|V| <= p^(e-j). There are s fibres and m = s p^(e-j), so equality holds everywhere: |V| = e-j and every fibre has exactly p^(e-j) points.
+3. Let B be the set of p^j elements (in the Sylow subgroup, scaled by s) with p-adic digits free at positions not in V and zero at positions in V. In each fibre, A_sigma + B is injective (a difference of two A points has valuation in V, a difference of two B points has valuation outside V) and has size p^e, so it is the whole fibre. B is the same for every fibre, so A + B = Z_N.
+Numerical check of the construction: every spectral pair with prime-power index in Z_12, Z_16, Z_18, Z_20, Z_24 (16,000+ pairs): A + B = Z_N, 0 failures. This settles m = 20, 45, 60, 90 at N=180 unconditionally (indices 9, 4, 3, 2).
+
+E5 balanced-layer certificates (GPT): the identity E_5(A) = 5 sum (a_y - m/5)^2 is correct, so unequal integer layers force E_5(A) >= 10. I re-derived the three infeasibility proofs for m = 10, 15, 30 (model with the E5 row added and swap symmetry removed) and checked them with the standalone verifier's independent constraint matrix: all three verify. Script: scripts/e5-balanced-layers-check.py. So all five layers of A (and of L) have size m/5.
+
+Reductions for the three remaining sizes (Derived):
+- m = 10: 3 does not divide m, so neither A nor L has a difference of 3-power order (it would force 3 | m). Both inject into Z_20. If the image of A in Z_20 tiles Z_20 with complement C'', then A + (C'' x Z_9) = Z_180.
+- m = 15: same with 2: A and L inject into Z_45, and a tiling of the image lifts with a factor Z_4.
+- m = 30: no such injectivity (2, 3, 5 all divide m).
+- In both m = 10 and m = 15 the missing piece is that the image is spectral (a Z_9 or Z_4 elimination step, the prime-power extension of Tan-Zhang).
+
+Common complements for balanced layers of size k = 2 (m = 10), Derived: a pair {u, v} tiles Z_36 iff 4 does not divide v - u, which holds because A injects mod 20. If all five layer differences are odd, C x {0} with C = {x : x mod 4 in {0, 2}} is a common complement. If all are even mod 4 (difference 2), use C = {x : x mod 4 in {0, 1}}. A mix of the two types has no common C x {0}: a complement of {0,1} is a coset of the evens or odds, a complement of {0,2} must pick alternate elements inside each coset of <2>. Data: all 528 spectral 10-sets in Z_20 containing 0 have five layers of size 2 and all layers of one type (512 odd, 16 even), never mixed. A proof that mixed types cannot occur would finish m = 10 up to the spectral step above. Sizes k = 3 and 6 not analysed beyond the reductions.
+
+Open citation check: GPT cites Laba-Londner Cor 6.2 (subgroup reduction) for tile-to-spectral at N=180. A subagent could not read T2-even.pdf, and the arXiv abstract of 2106.14044 covers periods (p_i p_j p_k)^2 with odd primes, which does not include 180. Unverified.
