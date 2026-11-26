@@ -1,0 +1,1 @@
+{"name":"fuglede-lab","version":"0.1.0","private":true,"description":"Exact cyclic-group tiling and spectrality research","engines":{"node":">=18"},"scripts":{"build":"node scripts/build.cjs","test":"node --test test/*.test.cjs","research":"node scripts/research.cjs"}}
