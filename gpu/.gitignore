@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+.venv-gpu/
+gpu-results.json
+cpu-results.json
