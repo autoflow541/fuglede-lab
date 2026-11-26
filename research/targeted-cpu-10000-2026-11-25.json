@@ -1,0 +1,72 @@
+{
+  "n": 720,
+  "seed": 20261127,
+  "requested": 10000,
+  "backend": "cpu",
+  "device": "CPU reference",
+  "verifier": "exact clique with greedy coloring",
+  "budget": 100000,
+  "batch_size": 100,
+  "generated": 10000,
+  "by_family": {
+    "mixed30": {
+      "tested": 2000,
+      "screened_both_no": 0,
+      "exact_both_yes": 0,
+      "exact_both_no": 2000,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "missing_t2": 0,
+      "tiling_t2_candidate": 0,
+      "aperiodic_tiles_with_aperiodic_witness": 0
+    },
+    "mixed31": {
+      "tested": 2000,
+      "screened_both_no": 0,
+      "exact_both_yes": 0,
+      "exact_both_no": 2000,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "missing_t2": 0,
+      "tiling_t2_candidate": 0,
+      "aperiodic_tiles_with_aperiodic_witness": 0
+    },
+    "switched-low": {
+      "tested": 2000,
+      "screened_both_no": 1965,
+      "exact_both_yes": 18,
+      "exact_both_no": 1982,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "missing_t2": 1982,
+      "tiling_t2_candidate": 0,
+      "aperiodic_tiles_with_aperiodic_witness": 0
+    },
+    "switched-high": {
+      "tested": 2000,
+      "screened_both_no": 0,
+      "exact_both_yes": 15,
+      "exact_both_no": 1985,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "missing_t2": 1985,
+      "tiling_t2_candidate": 0,
+      "aperiodic_tiles_with_aperiodic_witness": 0
+    },
+    "control": {
+      "tested": 2000,
+      "screened_both_no": 0,
+      "exact_both_yes": 2000,
+      "exact_both_no": 0,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "missing_t2": 0,
+      "tiling_t2_candidate": 0,
+      "aperiodic_tiles_with_aperiodic_witness": 0
+    }
+  },
+  "counterexamples": [],
+  "t2_tile_candidates": [],
+  "inconclusive_examples": [],
+  "elapsed_seconds": 21.827
+}
