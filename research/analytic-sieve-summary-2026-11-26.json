@@ -1,0 +1,74 @@
+{
+  "max_order": 2520,
+  "counts": {
+    "orders": 2519,
+    "nondivisor_pairs": 3156310,
+    "excluded_prime_power": 3116485,
+    "additional_excluded": 24825,
+    "remaining": 15000
+  },
+  "elapsed_seconds": 7.58,
+  "note": "Necessary conditions only. Remaining pairs are not asserted to admit spectral sets, and exclusions may be known in existing literature.",
+  "rule_counts_overlapping": {
+    "Lam_Leung_weight": 9164,
+    "prime_descent": 32841,
+    "injective_primary_coordinate": 20554,
+    "large_prime_projection": 1833
+  },
+  "target_orders": [
+    {
+      "n": 720,
+      "nondivisor_pairs": 690,
+      "excluded_prime_power": 646,
+      "additional_excluded": 1,
+      "remaining": 43
+    },
+    {
+      "n": 1260,
+      "nondivisor_pairs": 1224,
+      "excluded_prime_power": 1098,
+      "additional_excluded": 0,
+      "remaining": 126
+    },
+    {
+      "n": 1680,
+      "nondivisor_pairs": 1640,
+      "excluded_prime_power": 1506,
+      "additional_excluded": 0,
+      "remaining": 134
+    },
+    {
+      "n": 2520,
+      "nondivisor_pairs": 2472,
+      "excluded_prime_power": 2212,
+      "additional_excluded": 0,
+      "remaining": 260
+    }
+  ],
+  "delsarte_relaxations": [
+    {
+      "n": 720,
+      "signature_relaxations": 43,
+      "excluded": 0,
+      "remaining": 43
+    },
+    {
+      "n": 1260,
+      "signature_relaxations": 126,
+      "excluded": 0,
+      "remaining": 126
+    },
+    {
+      "n": 1680,
+      "signature_relaxations": 134,
+      "excluded": 0,
+      "remaining": 134
+    },
+    {
+      "n": 2520,
+      "signature_relaxations": 260,
+      "excluded": 0,
+      "remaining": 260
+    }
+  ]
+}
