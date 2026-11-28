@@ -1,0 +1,11 @@
+{
+  "order": 300,
+  "prime": 3,
+  "configured_supports": 1649,
+  "explicit_complements": 1181,
+  "excluded_supports": 468,
+  "unresolved_supports": 0,
+  "unresolved_cases": [],
+  "unresolved_nondivisors": [],
+  "complete": true
+}

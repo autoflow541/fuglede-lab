@@ -41,7 +41,7 @@ def exponent(m,p):
     while m%p==0:m//=p;v+=1
     return v
 
-def constraints(n,m):
+def constraints(n,m,case=None):
     assert type(n)==type(m)==int and 2<=n and 1<=m<=n
     ds=divs(n)[1:];h=len(ds);k=4*h; q=math.comb(m,2)
     ub=[min(q,m*phi(d)//2) if reachable(d,m) and reachable(d,n-m) else 0 for d in ds]
@@ -66,20 +66,90 @@ def constraints(n,m):
         for d in ds:
             cosets=n//d;a,r=divmod(m,cosets);lower=cosets*math.comb(a,2)+r*a
             if lower:row([(off+j,-1) for j,e in enumerate(ds) if d%e==0],-lower)
-    row([(j,-j) for j in range(h)]+[(h+j,j) for j in range(h)],0)
+    if case is None:row([(j,-j) for j in range(h)]+[(h+j,j) for j in range(h)],0)
+    elif n==180 and ((case=='unbalanced_5' and m in (5,10,15,30)) or (case=='mixed_primary_layers' and m in (10,15)) or (isinstance(case,str) and case.startswith('bad_layer_support:') and m in (10,15,30)) or (isinstance(case,str) and case.startswith('projected_bad_support:') and m in (2,3,4,6,9,12,18))):row([],0)
+    elif isinstance(case,str) and case.startswith(('direct_support:','quotient_support:','bounded_direct_support:','bounded_quotient_support:','primitive_direct_support:','primitive_quotient_support:','bounded_bad_signature:','primitive_bad_signature:','ranked_bad_signature:')):row([],0)
+    else:raise ValueError('Unrecognized proof case')
     for i,v in enumerate(bounds):row([(i,1)],v)
+    if case=='unbalanced_5':
+        # On an unbalanced size-m set, ordered Fourier energy at order 5 is
+        # five times the (positive, at least 2) integer sum of squared deviations.
+        row([(j,-2*c(5,n//d)) for j,d in enumerate(ds)],4*m-10)
+    elif case=='mixed_primary_layers':
+        for s in range(2):row([(s*h+j,2*c(5,n//d)) for j,d in enumerate(ds)],-4*m)
+        p=m//5
+        for j in (1,2):row([(i,-1) for i,d in enumerate(ds) if 36%d==0 and exponent(d,p)==j],-1)
+    elif isinstance(case,str) and case.startswith('bad_layer_support:'):
+        for s in range(2):row([(s*h+j,2*c(5,n//d)) for j,d in enumerate(ds)],-4*m)
+        z=tuple(map(int,case.split(':',1)[1].split(',')))
+        if not z or z!=tuple(sorted(set(z))) or any(d<2 or 36%d for d in z):raise ValueError('Invalid bad support')
+        for d in z:row([(2*h+ds.index(d),-1)],-1)
+    elif isinstance(case,str) and case.startswith('projected_bad_support:'):
+        z=tuple(map(int,case.split(':',1)[1].split(',')))
+        if not z or z!=tuple(sorted(set(z))) or any(d<2 or 36%d for d in z):raise ValueError('Invalid projected support')
+        for d in z:row([(2*h+ds.index(d),-1),(2*h+ds.index(5*d),-1)],-1)
+    elif isinstance(case,str) and case.startswith(('direct_support:','quotient_support:','bounded_direct_support:','bounded_quotient_support:','primitive_direct_support:','primitive_quotient_support:','bounded_bad_signature:','primitive_bad_signature:','ranked_bad_signature:')):
+        mode,raw_h,raw_z=case.split(':');ranked=mode.startswith('ranked_');primitive=mode.startswith('primitive_') or ranked;bounded=mode.startswith('bounded_') or primitive;mode=mode.removeprefix('bounded_').removeprefix('primitive_').removeprefix('ranked_');group=int(raw_h);z=tuple(map(int,raw_z.split(',')))
+        if group<2 or n%group or not z or z!=tuple(sorted(set(z))) or any(d<2 or group%d for d in z):raise ValueError('Invalid support')
+        if mode=='bad_signature':
+            if group!=n:raise ValueError('Signature must use the full group')
+            for i,d in enumerate(ds):
+                if d not in z:
+                    row([(3*h+i,1)],0)
+                    row([(j,-2*c(d,n//e)) for j,e in enumerate(ds)],(m-1)*phi(d))
+        else:
+            for d in z:
+                row([(2*h+i,-1) for i,e in enumerate(ds) if (mode=='direct_support' and e==d) or (mode=='quotient_support' and e//math.gcd(e,n//group)==d)],-1)
+        if bounded:
+            for d in ds:
+                capacity=min([m,d]+[d//(p**max(0,exponent(d,p)-exponent(m,p))) for p in primes(d)])
+                q,r=divmod(m,capacity);upper=q*math.comb(capacity,2)+math.comb(r,2)
+                if upper>=math.comb(m,2):continue
+                for s in range(2):row([(s*h+i,1) for i,e in enumerate(ds) if d%e==0],upper)
+            def min_pairs(q,step):
+                a,r=divmod(m//step,q)
+                return (q-r)*math.comb(a*step,2)+r*math.comb((a+1)*step,2)
+            if primitive:
+                for p in primes(n):
+                    for s in range(2):row([((2+s)*h+i,-1) for i,d in enumerate(ds) if exponent(d,p)==exponent(n,p)],-1)
+            md=[d for d in divs(m) if not primitive or 1<d<m]
+            for p in primes(n):
+                e=exponent(n,p)
+                for r in range(1,e):
+                    for t in range(1,e-r+1):
+                        if primitive and not md:row([],-1);continue
+                        lower=[(min_pairs(p**r,d),min_pairs(p**t,m//d)) for d in md]
+                        if primitive:
+                            weights=tuple((u,v) for u in range(-3,4) for v in range(-3,4) if (u or v) and math.gcd(abs(u),abs(v))==1)
+                            def upper(step):return math.comb(m-step,2)+math.comb(step,2)
+                        else:weights=((1,1),(1,2),(2,1),(1,3),(3,1),(1,4),(4,1))
+                        for u,v in weights:
+                            if primitive:low=min(u*(min_pairs(p**r,d) if u>=0 else upper(d))+v*(min_pairs(p**t,m//d) if v>=0 else upper(m//d)) for d in md)
+                            else:
+                                low=min(u*x+v*y for x,y in lower)
+                                if low<=u*min_pairs(p**r,1)+v*min_pairs(p**t,1):continue
+                            row([(i,-u) for i,d in enumerate(ds) if (n//p**r)%d==0]+[(h+i,-v) for i,d in enumerate(ds) if (n//p**t)%d==0],-low)
+        if ranked:
+            if n!=360 or m not in (10,15,20,30,60):raise ValueError('Rank profiles only configured for N360')
+            from rank_profiles import inequalities
+            for p,e,w,low in inequalities(m):
+                row([(s*h+j,-w[s*(e-1)+r-1]) for s in (0,1) for r in range(1,e) for j,d in enumerate(ds) if (n//p**r)%d==0],-low)
     return A,B
 
 def verify(r):
     try:
         if r['state']!='certified_infeasible':return False
-        A,B=constraints(r['n'],r['m']);k=len(A[0])
+        A,B=constraints(r['n'],r['m'],r.get('case'));k=len(A[0])
         def walk(t):
             if 'farkas' in t:
                 weights=[(i,Fraction(w)) for i,w in t['farkas']]
                 if any(type(i)!=int or i<0 or i>=len(B) or w<=0 for i,w in weights):return False
                 if len({i for i,w in weights})!=len(weights):return False
-                return sum(B[i]*w for i,w in weights)<0 and all(sum(A[i][j]*w for i,w in weights)>=0 for j in range(k))
+                # Clearing denominators by a positive common multiple preserves
+                # both Farkas inequalities exactly and avoids Fraction additions.
+                den=math.lcm(*(w.denominator for i,w in weights))
+                ys=[(i,w.numerator*(den//w.denominator)) for i,w in weights]
+                return sum(B[i]*w for i,w in ys)<0 and all(sum(A[i][j]*w for i,w in ys)>=0 for j in range(k))
             j,cut=t['j'],t['cut']
             if type(j)!=int or type(cut)!=int or not 0<=j<k:return False
             a=[0]*k;a[j]=1;A.append(a);B.append(cut)

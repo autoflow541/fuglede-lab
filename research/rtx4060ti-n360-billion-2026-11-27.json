@@ -1,0 +1,183 @@
+{
+  "campaign": "n360-billion-v1",
+  "n": 360,
+  "sizes": [
+    10,
+    15,
+    20,
+    30,
+    60
+  ],
+  "seed": 20261203,
+  "requested": 1000000000,
+  "batch_size": 4096,
+  "budget": 100000,
+  "backend": "cuda",
+  "device": "NVIDIA GeForce RTX 4060 Ti",
+  "generated": 1000000000,
+  "proven_not_spectral": 784925731,
+  "spectral_and_tiling": 215074269,
+  "inconclusive": 0,
+  "counterexamples": [],
+  "unresolved_examples": [],
+  "audit_checks": 498453,
+  "distinct_spectral_signatures": 10163,
+  "exact_tiling_searches": 0,
+  "digit_complements": 215074269,
+  "digit_blocked_samples": 784925731,
+  "by_size": {
+    "10": {
+      "tested": 200000000,
+      "not_spectral": 149400681,
+      "spectral_and_tiling": 50599319,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 149400681
+    },
+    "15": {
+      "tested": 200000000,
+      "not_spectral": 156505947,
+      "spectral_and_tiling": 43494053,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 156505947
+    },
+    "20": {
+      "tested": 200000000,
+      "not_spectral": 159950371,
+      "spectral_and_tiling": 40049629,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 159950371
+    },
+    "30": {
+      "tested": 200000000,
+      "not_spectral": 160229800,
+      "spectral_and_tiling": 39770200,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 160229800
+    },
+    "60": {
+      "tested": 200000000,
+      "not_spectral": 158838932,
+      "spectral_and_tiling": 41161068,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 158838932
+    }
+  },
+  "by_family": {
+    "tile_control": {
+      "tested": 20480,
+      "not_spectral": 0,
+      "spectral_and_tiling": 20480,
+      "inconclusive": 0,
+      "counterexamples": 0
+    },
+    "balanced_layers": {
+      "tested": 142868480,
+      "not_spectral": 141860404,
+      "spectral_and_tiling": 1008076,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 141860404
+    },
+    "cycle_union": {
+      "tested": 142868480,
+      "not_spectral": 128009395,
+      "spectral_and_tiling": 14859085,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 128009395
+    },
+    "sum_product": {
+      "tested": 142850560,
+      "not_spectral": 103803145,
+      "spectral_and_tiling": 39047415,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 103803145
+    },
+    "mutated_tile": {
+      "tested": 142848000,
+      "not_spectral": 131243822,
+      "spectral_and_tiling": 11604178,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 131243822
+    },
+    "uniform": {
+      "tested": 142848000,
+      "not_spectral": 142835836,
+      "spectral_and_tiling": 12164,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 142835836
+    },
+    "mixed_layer_tiles": {
+      "tested": 142848000,
+      "not_spectral": 0,
+      "spectral_and_tiling": 142848000,
+      "inconclusive": 0,
+      "counterexamples": 0
+    },
+    "random_sumset": {
+      "tested": 142848000,
+      "not_spectral": 137173129,
+      "spectral_and_tiling": 5674871,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 137173129
+    }
+  },
+  "completed_requested": true,
+  "note": "Targeted sampled spectral-to-tile search; repeats possible. Unknown examples preserved up to 2000, not counted as counterexamples. Non-spectral sets are not tested for reverse direction.",
+  "elapsed_seconds": 27741.625,
+  "cached_tiling_masks_this_session": 0,
+  "original_sha256": "38b87d08168026bb09e7870b8c398a65b32ab8884877e087820783568863ed12",
+  "positive_signature_T1_T2_check": {
+    "10": {
+      "pass": 209,
+      "fail": 0
+    },
+    "15": {
+      "pass": 140,
+      "fail": 0
+    },
+    "20": {
+      "pass": 178,
+      "fail": 0
+    },
+    "30": {
+      "pass": 129,
+      "fail": 0
+    },
+    "60": {
+      "pass": 87,
+      "fail": 0
+    }
+  },
+  "spectral_cache_state_counts": {
+    "10": {
+      "yes": 209,
+      "no": 405
+    },
+    "15": {
+      "yes": 140,
+      "no": 367
+    },
+    "20": {
+      "yes": 178,
+      "no": 1652
+    },
+    "30": {
+      "yes": 129,
+      "no": 2408
+    },
+    "60": {
+      "yes": 87,
+      "no": 4588
+    }
+  }
+}
