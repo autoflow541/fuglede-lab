@@ -1,0 +1,3032 @@
+{
+  "n": 360,
+  "coverage": {
+    "10": {
+      "maximal_bad_signatures": 7,
+      "unconditional_exclusions": 0,
+      "primitive_exclusions_including_unconditional": 7,
+      "unconditional_unresolved": 7,
+      "primitive_unresolved": 0
+    },
+    "15": {
+      "maximal_bad_signatures": 5,
+      "unconditional_exclusions": 0,
+      "primitive_exclusions_including_unconditional": 5,
+      "unconditional_unresolved": 5,
+      "primitive_unresolved": 0
+    },
+    "20": {
+      "maximal_bad_signatures": 12,
+      "unconditional_exclusions": 0,
+      "primitive_exclusions_including_unconditional": 0,
+      "unconditional_unresolved": 12,
+      "primitive_unresolved": 12
+    },
+    "30": {
+      "maximal_bad_signatures": 35,
+      "unconditional_exclusions": 0,
+      "primitive_exclusions_including_unconditional": 1,
+      "unconditional_unresolved": 35,
+      "primitive_unresolved": 34
+    },
+    "60": {
+      "maximal_bad_signatures": 57,
+      "unconditional_exclusions": 24,
+      "primitive_exclusions_including_unconditional": 31,
+      "unconditional_unresolved": 33,
+      "primitive_unresolved": 26
+    }
+  },
+  "attempt_states": {
+    "unknown": 219,
+    "certified_infeasible": 44,
+    "delsarte_excluded": 6
+  },
+  "all_five_unconditionally_complete": false,
+  "all_five_primitive_complete": false,
+  "exact_certificate_records": 50,
+  "lower_order_certificates": 14,
+  "certified_size_classes_with_descent": [
+    10,
+    15
+  ],
+  "remaining_hard_size_classes": [
+    20,
+    30,
+    60
+  ],
+  "attempts": [
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 480,
+      "leaves": 230,
+      "seconds": 7.009,
+      "case": "bounded_bad_signature:360:2,5,6,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 506,
+      "leaves": 248,
+      "seconds": 7.002,
+      "case": "bounded_bad_signature:360:5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 536,
+      "leaves": 263,
+      "seconds": 7.001,
+      "case": "bounded_bad_signature:360:4,5,6,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 498,
+      "leaves": 244,
+      "seconds": 7.013,
+      "case": "bounded_bad_signature:360:5,6,8,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 524,
+      "leaves": 255,
+      "seconds": 7.008,
+      "case": "bounded_bad_signature:360:4,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 445,
+      "leaves": 215,
+      "seconds": 7.005,
+      "case": "bounded_bad_signature:360:6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 402,
+      "leaves": 194,
+      "seconds": 7.004,
+      "case": "bounded_bad_signature:360:2,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 15,
+      "nodes": 493,
+      "leaves": 243,
+      "seconds": 7.001,
+      "case": "bounded_bad_signature:360:3,5,6,10,12,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 15,
+      "nodes": 464,
+      "leaves": 229,
+      "seconds": 7.003,
+      "case": "bounded_bad_signature:360:3,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 15,
+      "nodes": 471,
+      "leaves": 231,
+      "seconds": 7.003,
+      "case": "bounded_bad_signature:360:5,6,9,10,12,15,18,20,24,30,36,40,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 15,
+      "nodes": 449,
+      "leaves": 219,
+      "seconds": 7.004,
+      "case": "bounded_bad_signature:360:6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 15,
+      "nodes": 490,
+      "leaves": 239,
+      "seconds": 7.011,
+      "case": "bounded_bad_signature:360:5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 447,
+      "leaves": 218,
+      "seconds": 7.015,
+      "case": "bounded_bad_signature:360:2,4,5,6,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 452,
+      "leaves": 221,
+      "seconds": 7.009,
+      "case": "bounded_bad_signature:360:2,4,5,6,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 467,
+      "leaves": 231,
+      "seconds": 7.019,
+      "case": "bounded_bad_signature:360:2,4,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 511,
+      "leaves": 251,
+      "seconds": 7.003,
+      "case": "bounded_bad_signature:360:2,5,6,8,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 466,
+      "leaves": 227,
+      "seconds": 7.009,
+      "case": "bounded_bad_signature:360:2,5,6,8,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 548,
+      "leaves": 268,
+      "seconds": 7.014,
+      "case": "bounded_bad_signature:360:2,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 461,
+      "leaves": 225,
+      "seconds": 7.013,
+      "case": "bounded_bad_signature:360:2,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 505,
+      "leaves": 249,
+      "seconds": 7.02,
+      "case": "bounded_bad_signature:360:4,5,6,8,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 401,
+      "leaves": 194,
+      "seconds": 7.089,
+      "case": "bounded_bad_signature:360:4,5,6,8,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 507,
+      "leaves": 249,
+      "seconds": 7.002,
+      "case": "bounded_bad_signature:360:4,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 502,
+      "leaves": 247,
+      "seconds": 7.014,
+      "case": "bounded_bad_signature:360:5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 474,
+      "leaves": 234,
+      "seconds": 7.003,
+      "case": "bounded_bad_signature:360:2,3,5,6,10,12,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 455,
+      "leaves": 224,
+      "seconds": 7.016,
+      "case": "bounded_bad_signature:360:2,3,5,6,10,12,15,18,20,24,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 428,
+      "leaves": 210,
+      "seconds": 7.023,
+      "case": "bounded_bad_signature:360:2,3,5,6,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 475,
+      "leaves": 231,
+      "seconds": 7.194,
+      "case": "bounded_bad_signature:360:4,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 431,
+      "leaves": 212,
+      "seconds": 7.017,
+      "case": "bounded_bad_signature:360:2,3,5,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 415,
+      "leaves": 206,
+      "seconds": 7.033,
+      "case": "bounded_bad_signature:360:2,3,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 427,
+      "leaves": 207,
+      "seconds": 7.004,
+      "case": "bounded_bad_signature:360:2,5,6,9,10,12,15,18,20,24,30,36,40,45,60,72,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 425,
+      "leaves": 208,
+      "seconds": 7.015,
+      "case": "bounded_bad_signature:360:2,5,6,9,10,12,15,18,20,24,30,36,40,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 445,
+      "leaves": 219,
+      "seconds": 7.009,
+      "case": "bounded_bad_signature:360:2,5,6,9,10,12,15,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 391,
+      "leaves": 190,
+      "seconds": 7.022,
+      "case": "bounded_bad_signature:360:2,5,6,9,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 441,
+      "leaves": 217,
+      "seconds": 7.012,
+      "case": "bounded_bad_signature:360:2,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 413,
+      "leaves": 203,
+      "seconds": 7.053,
+      "case": "bounded_bad_signature:360:2,6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 395,
+      "leaves": 193,
+      "seconds": 7.015,
+      "case": "bounded_bad_signature:360:3,4,5,6,10,12,15,18,20,24,30,36,40,45,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 401,
+      "leaves": 194,
+      "seconds": 7.003,
+      "case": "bounded_bad_signature:360:3,4,5,6,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 401,
+      "leaves": 197,
+      "seconds": 7.01,
+      "case": "bounded_bad_signature:360:3,4,5,6,10,12,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 406,
+      "leaves": 198,
+      "seconds": 7.007,
+      "case": "bounded_bad_signature:360:3,4,5,6,10,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 408,
+      "leaves": 199,
+      "seconds": 7.026,
+      "case": "bounded_bad_signature:360:3,4,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 392,
+      "leaves": 193,
+      "seconds": 7.001,
+      "case": "bounded_bad_signature:360:3,5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 374,
+      "leaves": 183,
+      "seconds": 7.003,
+      "case": "bounded_bad_signature:360:3,5,6,8,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 446,
+      "leaves": 218,
+      "seconds": 7.018,
+      "case": "bounded_bad_signature:360:3,5,6,8,10,12,15,18,20,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 414,
+      "leaves": 203,
+      "seconds": 7.013,
+      "case": "bounded_bad_signature:360:3,5,6,8,10,12,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 444,
+      "leaves": 217,
+      "seconds": 7.009,
+      "case": "bounded_bad_signature:360:3,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 450,
+      "leaves": 223,
+      "seconds": 7.017,
+      "case": "bounded_bad_signature:360:3,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 448,
+      "leaves": 222,
+      "seconds": 7.02,
+      "case": "bounded_bad_signature:360:4,5,6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 446,
+      "leaves": 219,
+      "seconds": 7.007,
+      "case": "bounded_bad_signature:360:4,5,6,9,10,12,15,18,20,24,30,36,40,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 456,
+      "leaves": 222,
+      "seconds": 7.014,
+      "case": "bounded_bad_signature:360:4,5,6,9,10,12,15,18,20,24,30,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 456,
+      "leaves": 223,
+      "seconds": 7.004,
+      "case": "bounded_bad_signature:360:4,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 443,
+      "leaves": 218,
+      "seconds": 7.012,
+      "case": "bounded_bad_signature:360:4,5,6,9,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 432,
+      "leaves": 212,
+      "seconds": 7.015,
+      "case": "bounded_bad_signature:360:4,6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 459,
+      "leaves": 227,
+      "seconds": 7.032,
+      "case": "bounded_bad_signature:360:5,6,8,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 443,
+      "leaves": 219,
+      "seconds": 7.006,
+      "case": "bounded_bad_signature:360:5,6,8,9,10,12,15,18,20,24,30,36,40,45,60,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 438,
+      "leaves": 215,
+      "seconds": 7.006,
+      "case": "bounded_bad_signature:360:5,6,8,9,10,12,15,18,20,24,30,36,40,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 383,
+      "leaves": 186,
+      "seconds": 7.09,
+      "case": "bounded_bad_signature:360:5,6,8,9,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 419,
+      "leaves": 205,
+      "seconds": 7.008,
+      "case": "bounded_bad_signature:360:5,6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 442,
+      "leaves": 216,
+      "seconds": 7.019,
+      "case": "bounded_bad_signature:360:5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 436,
+      "leaves": 214,
+      "seconds": 7.004,
+      "case": "bounded_bad_signature:360:6,8,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 421,
+      "leaves": 206,
+      "seconds": 7.013,
+      "case": "bounded_bad_signature:360:2,3,4,5,6,10,12,15,18,20,24,30,36,40,45,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 421,
+      "leaves": 207,
+      "seconds": 7.022,
+      "case": "bounded_bad_signature:360:2,3,4,5,6,10,12,15,18,20,24,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 416,
+      "leaves": 205,
+      "seconds": 7.007,
+      "case": "bounded_bad_signature:360:2,3,4,5,6,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 412,
+      "leaves": 205,
+      "seconds": 7.017,
+      "case": "bounded_bad_signature:360:2,3,4,5,6,10,12,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 392,
+      "leaves": 193,
+      "seconds": 7.016,
+      "case": "bounded_bad_signature:360:2,3,4,5,6,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 387,
+      "leaves": 190,
+      "seconds": 7.006,
+      "case": "bounded_bad_signature:360:2,3,4,5,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 399,
+      "leaves": 196,
+      "seconds": 7.037,
+      "case": "bounded_bad_signature:360:2,3,4,5,6,10,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 400,
+      "leaves": 198,
+      "seconds": 7.029,
+      "case": "bounded_bad_signature:360:2,3,4,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 373,
+      "leaves": 184,
+      "seconds": 7.022,
+      "case": "bounded_bad_signature:360:2,3,5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 404,
+      "leaves": 199,
+      "seconds": 7.02,
+      "case": "bounded_bad_signature:360:2,3,5,6,8,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 385,
+      "leaves": 190,
+      "seconds": 7.018,
+      "case": "bounded_bad_signature:360:2,3,5,6,8,10,12,15,18,20,24,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 58,
+      "leaves": 25,
+      "seconds": 1.065,
+      "case": "bounded_bad_signature:360:2,3,5,6,8,10,12,15,18,20,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 45,
+      "leaves": 23,
+      "seconds": 0.829,
+      "case": "bounded_bad_signature:360:2,4,5,6,9,10,12,15,18,20,24,30,36,40,45,60,72,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 1,
+      "leaves": 1,
+      "seconds": 0.016,
+      "case": "bounded_bad_signature:360:2,4,5,6,9,10,12,15,18,20,24,30,36,40,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 99,
+      "leaves": 50,
+      "seconds": 1.928,
+      "case": "bounded_bad_signature:360:2,4,5,6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 257,
+      "leaves": 129,
+      "seconds": 4.184,
+      "case": "bounded_bad_signature:360:2,3,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 233,
+      "leaves": 117,
+      "seconds": 3.542,
+      "case": "bounded_bad_signature:360:2,4,5,6,9,10,12,15,18,20,24,30,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 373,
+      "leaves": 184,
+      "seconds": 7.01,
+      "case": "bounded_bad_signature:360:2,3,5,6,8,10,12,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 445,
+      "leaves": 220,
+      "seconds": 7.013,
+      "case": "bounded_bad_signature:360:2,3,5,6,8,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 1,
+      "leaves": 1,
+      "seconds": 0.021,
+      "case": "bounded_bad_signature:360:2,4,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 469,
+      "leaves": 230,
+      "seconds": 7.013,
+      "case": "bounded_bad_signature:360:2,3,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 430,
+      "leaves": 212,
+      "seconds": 7.006,
+      "case": "bounded_bad_signature:360:2,3,5,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 191,
+      "leaves": 96,
+      "seconds": 2.98,
+      "case": "bounded_bad_signature:360:2,4,5,6,9,10,12,15,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 1,
+      "leaves": 1,
+      "seconds": 0.022,
+      "case": "bounded_bad_signature:360:2,5,6,8,9,10,12,15,18,20,24,30,36,40,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 67,
+      "leaves": 34,
+      "seconds": 1.175,
+      "case": "bounded_bad_signature:360:2,5,6,8,9,10,12,15,18,20,24,30,36,40,45,60,72,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 79,
+      "leaves": 40,
+      "seconds": 1.398,
+      "case": "bounded_bad_signature:360:2,5,6,8,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 428,
+      "leaves": 211,
+      "seconds": 7.023,
+      "case": "bounded_bad_signature:360:2,4,5,6,9,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 1,
+      "leaves": 1,
+      "seconds": 0.015,
+      "case": "bounded_bad_signature:360:2,5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 135,
+      "leaves": 68,
+      "seconds": 2.064,
+      "case": "bounded_bad_signature:360:2,5,6,8,9,10,12,15,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 315,
+      "leaves": 158,
+      "seconds": 4.95,
+      "case": "bounded_bad_signature:360:2,5,6,8,9,10,12,15,18,20,24,30,36,40,45,60,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 455,
+      "leaves": 225,
+      "seconds": 7.002,
+      "case": "bounded_bad_signature:360:2,4,5,6,9,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 391,
+      "leaves": 196,
+      "seconds": 6.186,
+      "case": "bounded_bad_signature:360:2,4,6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 461,
+      "leaves": 229,
+      "seconds": 7.019,
+      "case": "bounded_bad_signature:360:2,5,6,8,9,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 297,
+      "leaves": 149,
+      "seconds": 4.2,
+      "case": "bounded_bad_signature:360:2,6,8,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 444,
+      "leaves": 220,
+      "seconds": 7.004,
+      "case": "bounded_bad_signature:360:2,5,6,8,9,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 458,
+      "leaves": 227,
+      "seconds": 7.002,
+      "case": "bounded_bad_signature:360:2,5,6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 506,
+      "leaves": 250,
+      "seconds": 7.004,
+      "case": "bounded_bad_signature:360:3,4,5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 457,
+      "leaves": 228,
+      "seconds": 7.021,
+      "case": "bounded_bad_signature:360:3,4,5,6,8,10,12,15,18,20,24,30,36,40,45,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 309,
+      "leaves": 155,
+      "seconds": 4.588,
+      "case": "bounded_bad_signature:360:3,4,5,6,8,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 470,
+      "leaves": 233,
+      "seconds": 7.007,
+      "case": "bounded_bad_signature:360:3,4,5,6,8,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 63,
+      "leaves": 32,
+      "seconds": 0.937,
+      "case": "bounded_bad_signature:360:4,5,6,8,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 437,
+      "leaves": 216,
+      "seconds": 7.038,
+      "case": "bounded_bad_signature:360:3,4,5,6,8,10,12,15,18,20,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 149,
+      "leaves": 75,
+      "seconds": 2.235,
+      "case": "bounded_bad_signature:360:3,4,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 1,
+      "leaves": 1,
+      "seconds": 0.017,
+      "case": "bounded_bad_signature:360:4,5,6,8,9,10,12,15,18,20,24,30,36,40,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 433,
+      "leaves": 214,
+      "seconds": 7.031,
+      "case": "bounded_bad_signature:360:3,4,5,6,8,10,12,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 73,
+      "leaves": 37,
+      "seconds": 1.23,
+      "case": "bounded_bad_signature:360:4,5,6,8,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 494,
+      "leaves": 246,
+      "seconds": 7.035,
+      "case": "bounded_bad_signature:360:3,4,5,6,8,10,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 1,
+      "leaves": 1,
+      "seconds": 0.018,
+      "case": "bounded_bad_signature:360:4,5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 69,
+      "leaves": 35,
+      "seconds": 0.912,
+      "case": "bounded_bad_signature:360:4,5,6,8,9,10,12,15,18,20,24,30,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 52,
+      "leaves": 23,
+      "seconds": 0.71,
+      "case": "bounded_bad_signature:360:4,6,8,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 229,
+      "leaves": 115,
+      "seconds": 3.221,
+      "case": "bounded_bad_signature:360:4,5,6,8,9,10,12,15,18,20,24,30,36,40,45,60,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 465,
+      "leaves": 230,
+      "seconds": 7.018,
+      "case": "bounded_bad_signature:360:3,4,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 490,
+      "leaves": 243,
+      "seconds": 7.015,
+      "case": "bounded_bad_signature:360:3,5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 467,
+      "leaves": 232,
+      "seconds": 7.012,
+      "case": "bounded_bad_signature:360:4,5,6,8,9,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 462,
+      "leaves": 230,
+      "seconds": 6.444,
+      "case": "bounded_bad_signature:360:4,5,6,8,9,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 514,
+      "leaves": 256,
+      "seconds": 7.014,
+      "case": "bounded_bad_signature:360:4,5,6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 465,
+      "leaves": 233,
+      "seconds": 6.068,
+      "case": "bounded_bad_signature:360:5,6,8,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "case": "bounded_bad_signature:360:2,4,5,6,9,10,12,15,18,20,24,30,36,40,60,72,90,120,180,360",
+      "signature": [
+        2,
+        4,
+        5,
+        6,
+        9,
+        10,
+        12,
+        15,
+        18,
+        20,
+        24,
+        30,
+        36,
+        40,
+        60,
+        72,
+        90,
+        120,
+        180,
+        360
+      ],
+      "state": "delsarte_excluded",
+      "bound": "40",
+      "weights": [
+        [
+          2,
+          "1"
+        ],
+        [
+          4,
+          "2"
+        ],
+        [
+          5,
+          "2/3"
+        ],
+        [
+          8,
+          "4"
+        ],
+        [
+          10,
+          "2/3"
+        ],
+        [
+          15,
+          "10/3"
+        ],
+        [
+          20,
+          "4/3"
+        ],
+        [
+          30,
+          "10/3"
+        ],
+        [
+          40,
+          "8/3"
+        ],
+        [
+          60,
+          "20/3"
+        ],
+        [
+          120,
+          "40/3"
+        ]
+      ]
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "case": "bounded_bad_signature:360:2,4,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "signature": [
+        2,
+        4,
+        5,
+        6,
+        10,
+        12,
+        15,
+        18,
+        20,
+        24,
+        30,
+        36,
+        40,
+        45,
+        60,
+        72,
+        90,
+        120,
+        180,
+        360
+      ],
+      "state": "delsarte_excluded",
+      "bound": "40",
+      "weights": [
+        [
+          2,
+          "1"
+        ],
+        [
+          4,
+          "2"
+        ],
+        [
+          5,
+          "4"
+        ],
+        [
+          8,
+          "4"
+        ],
+        [
+          10,
+          "4"
+        ],
+        [
+          20,
+          "8"
+        ],
+        [
+          40,
+          "16"
+        ]
+      ]
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "case": "bounded_bad_signature:360:2,5,6,8,9,10,12,15,18,20,24,30,36,40,60,72,90,120,180,360",
+      "signature": [
+        2,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        15,
+        18,
+        20,
+        24,
+        30,
+        36,
+        40,
+        60,
+        72,
+        90,
+        120,
+        180,
+        360
+      ],
+      "state": "delsarte_excluded",
+      "bound": "40",
+      "weights": [
+        [
+          2,
+          "1"
+        ],
+        [
+          4,
+          "2"
+        ],
+        [
+          5,
+          "2/3"
+        ],
+        [
+          8,
+          "4"
+        ],
+        [
+          10,
+          "2/3"
+        ],
+        [
+          15,
+          "10/3"
+        ],
+        [
+          20,
+          "4/3"
+        ],
+        [
+          30,
+          "10/3"
+        ],
+        [
+          40,
+          "8/3"
+        ],
+        [
+          60,
+          "20/3"
+        ],
+        [
+          120,
+          "40/3"
+        ]
+      ]
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "case": "bounded_bad_signature:360:2,5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "signature": [
+        2,
+        5,
+        6,
+        8,
+        10,
+        12,
+        15,
+        18,
+        20,
+        24,
+        30,
+        36,
+        40,
+        45,
+        60,
+        72,
+        90,
+        120,
+        180,
+        360
+      ],
+      "state": "delsarte_excluded",
+      "bound": "40",
+      "weights": [
+        [
+          2,
+          "1"
+        ],
+        [
+          4,
+          "2"
+        ],
+        [
+          5,
+          "4"
+        ],
+        [
+          8,
+          "4"
+        ],
+        [
+          10,
+          "4"
+        ],
+        [
+          20,
+          "8"
+        ],
+        [
+          40,
+          "16"
+        ]
+      ]
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "case": "bounded_bad_signature:360:4,5,6,8,9,10,12,15,18,20,24,30,36,40,60,72,90,120,180,360",
+      "signature": [
+        4,
+        5,
+        6,
+        8,
+        9,
+        10,
+        12,
+        15,
+        18,
+        20,
+        24,
+        30,
+        36,
+        40,
+        60,
+        72,
+        90,
+        120,
+        180,
+        360
+      ],
+      "state": "delsarte_excluded",
+      "bound": "40",
+      "weights": [
+        [
+          2,
+          "1"
+        ],
+        [
+          4,
+          "2"
+        ],
+        [
+          8,
+          "4"
+        ],
+        [
+          15,
+          "4"
+        ],
+        [
+          30,
+          "4"
+        ],
+        [
+          60,
+          "8"
+        ],
+        [
+          120,
+          "16"
+        ]
+      ]
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "case": "bounded_bad_signature:360:4,5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "signature": [
+        4,
+        5,
+        6,
+        8,
+        10,
+        12,
+        15,
+        18,
+        20,
+        24,
+        30,
+        36,
+        40,
+        45,
+        60,
+        72,
+        90,
+        120,
+        180,
+        360
+      ],
+      "state": "delsarte_excluded",
+      "bound": "40",
+      "weights": [
+        [
+          2,
+          "1"
+        ],
+        [
+          4,
+          "2"
+        ],
+        [
+          5,
+          "4"
+        ],
+        [
+          8,
+          "4"
+        ],
+        [
+          10,
+          "4"
+        ],
+        [
+          20,
+          "8"
+        ],
+        [
+          40,
+          "16"
+        ]
+      ]
+    },
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 427,
+      "leaves": 214,
+      "seconds": 8.261,
+      "case": "primitive_bad_signature:360:5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 548,
+      "leaves": 269,
+      "seconds": 10.002,
+      "case": "primitive_bad_signature:360:4,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 537,
+      "leaves": 264,
+      "seconds": 10.005,
+      "case": "primitive_bad_signature:360:6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 530,
+      "leaves": 263,
+      "seconds": 10.013,
+      "case": "primitive_bad_signature:360:4,5,6,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 524,
+      "leaves": 259,
+      "seconds": 10.001,
+      "case": "primitive_bad_signature:360:2,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 522,
+      "leaves": 257,
+      "seconds": 10.033,
+      "case": "primitive_bad_signature:360:2,5,6,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 503,
+      "leaves": 252,
+      "seconds": 9.526,
+      "case": "primitive_bad_signature:360:5,6,8,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 15,
+      "nodes": 415,
+      "leaves": 208,
+      "seconds": 8.263,
+      "case": "primitive_bad_signature:360:3,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 15,
+      "nodes": 550,
+      "leaves": 271,
+      "seconds": 10.005,
+      "case": "primitive_bad_signature:360:3,5,6,10,12,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 15,
+      "nodes": 506,
+      "leaves": 251,
+      "seconds": 10.004,
+      "case": "primitive_bad_signature:360:5,6,9,10,12,15,18,20,24,30,36,40,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 15,
+      "nodes": 505,
+      "leaves": 248,
+      "seconds": 10.022,
+      "case": "primitive_bad_signature:360:5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 15,
+      "nodes": 503,
+      "leaves": 248,
+      "seconds": 10.006,
+      "case": "primitive_bad_signature:360:6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 500,
+      "leaves": 245,
+      "seconds": 10.019,
+      "case": "primitive_bad_signature:360:2,4,5,6,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 501,
+      "leaves": 246,
+      "seconds": 10.014,
+      "case": "primitive_bad_signature:360:2,4,5,6,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 502,
+      "leaves": 246,
+      "seconds": 10.021,
+      "case": "primitive_bad_signature:360:2,4,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 484,
+      "leaves": 238,
+      "seconds": 10.033,
+      "case": "primitive_bad_signature:360:2,5,6,8,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 428,
+      "leaves": 211,
+      "seconds": 10.026,
+      "case": "primitive_bad_signature:360:2,5,6,8,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 534,
+      "leaves": 264,
+      "seconds": 10.002,
+      "case": "primitive_bad_signature:360:2,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 513,
+      "leaves": 255,
+      "seconds": 10.015,
+      "case": "primitive_bad_signature:360:2,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 490,
+      "leaves": 241,
+      "seconds": 10.003,
+      "case": "primitive_bad_signature:360:4,5,6,8,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 512,
+      "leaves": 253,
+      "seconds": 10.012,
+      "case": "primitive_bad_signature:360:4,5,6,8,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 441,
+      "leaves": 219,
+      "seconds": 10.022,
+      "case": "primitive_bad_signature:360:4,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 507,
+      "leaves": 250,
+      "seconds": 10.004,
+      "case": "primitive_bad_signature:360:4,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 487,
+      "leaves": 240,
+      "seconds": 10.009,
+      "case": "primitive_bad_signature:360:5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 439,
+      "leaves": 215,
+      "seconds": 10.002,
+      "case": "primitive_bad_signature:360:2,3,5,6,10,12,15,18,20,24,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 431,
+      "leaves": 212,
+      "seconds": 10.007,
+      "case": "primitive_bad_signature:360:2,3,5,6,10,12,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 417,
+      "leaves": 204,
+      "seconds": 10.016,
+      "case": "primitive_bad_signature:360:2,3,5,6,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 428,
+      "leaves": 208,
+      "seconds": 10.007,
+      "case": "primitive_bad_signature:360:2,3,5,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 450,
+      "leaves": 222,
+      "seconds": 10.031,
+      "case": "primitive_bad_signature:360:2,3,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 454,
+      "leaves": 225,
+      "seconds": 10.024,
+      "case": "primitive_bad_signature:360:2,5,6,9,10,12,15,18,20,24,30,36,40,45,60,72,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 435,
+      "leaves": 215,
+      "seconds": 10.006,
+      "case": "primitive_bad_signature:360:2,5,6,9,10,12,15,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 461,
+      "leaves": 227,
+      "seconds": 10.034,
+      "case": "primitive_bad_signature:360:2,5,6,9,10,12,15,18,20,24,30,36,40,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 399,
+      "leaves": 196,
+      "seconds": 10.004,
+      "case": "primitive_bad_signature:360:2,5,6,9,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 458,
+      "leaves": 224,
+      "seconds": 10.008,
+      "case": "primitive_bad_signature:360:2,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 452,
+      "leaves": 221,
+      "seconds": 10.008,
+      "case": "primitive_bad_signature:360:2,6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 499,
+      "leaves": 245,
+      "seconds": 10.021,
+      "case": "primitive_bad_signature:360:3,4,5,6,10,12,15,18,20,24,30,36,40,45,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 508,
+      "leaves": 251,
+      "seconds": 10.004,
+      "case": "primitive_bad_signature:360:3,4,5,6,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 489,
+      "leaves": 241,
+      "seconds": 10.006,
+      "case": "primitive_bad_signature:360:3,4,5,6,10,12,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 485,
+      "leaves": 239,
+      "seconds": 10.007,
+      "case": "primitive_bad_signature:360:3,4,5,6,10,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 444,
+      "leaves": 218,
+      "seconds": 10.015,
+      "case": "primitive_bad_signature:360:3,4,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 476,
+      "leaves": 236,
+      "seconds": 10.001,
+      "case": "primitive_bad_signature:360:3,5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 494,
+      "leaves": 242,
+      "seconds": 10.002,
+      "case": "primitive_bad_signature:360:3,5,6,8,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 69,
+      "leaves": 29,
+      "seconds": 1.323,
+      "case": "primitive_bad_signature:360:3,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 222,
+      "leaves": 106,
+      "seconds": 4.337,
+      "case": "primitive_bad_signature:360:3,5,6,8,10,12,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 335,
+      "leaves": 162,
+      "seconds": 6.286,
+      "case": "primitive_bad_signature:360:3,5,6,8,10,12,15,18,20,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 249,
+      "leaves": 122,
+      "seconds": 5.097,
+      "case": "primitive_bad_signature:360:4,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 470,
+      "leaves": 234,
+      "seconds": 10.013,
+      "case": "primitive_bad_signature:360:3,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 494,
+      "leaves": 244,
+      "seconds": 10.022,
+      "case": "primitive_bad_signature:360:4,5,6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 480,
+      "leaves": 236,
+      "seconds": 10.014,
+      "case": "primitive_bad_signature:360:4,5,6,9,10,12,15,18,20,24,30,36,40,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 505,
+      "leaves": 250,
+      "seconds": 10.008,
+      "case": "primitive_bad_signature:360:4,5,6,9,10,12,15,18,20,24,30,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 503,
+      "leaves": 249,
+      "seconds": 10.015,
+      "case": "primitive_bad_signature:360:4,5,6,9,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 392,
+      "leaves": 191,
+      "seconds": 10.022,
+      "case": "primitive_bad_signature:360:4,6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 373,
+      "leaves": 187,
+      "seconds": 8.331,
+      "case": "primitive_bad_signature:360:5,6,8,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 482,
+      "leaves": 236,
+      "seconds": 10.012,
+      "case": "primitive_bad_signature:360:5,6,8,9,10,12,15,18,20,24,30,36,40,45,60,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 499,
+      "leaves": 247,
+      "seconds": 10.01,
+      "case": "primitive_bad_signature:360:5,6,8,9,10,12,15,18,20,24,30,36,40,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 491,
+      "leaves": 242,
+      "seconds": 10.006,
+      "case": "primitive_bad_signature:360:5,6,8,9,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 492,
+      "leaves": 243,
+      "seconds": 10.008,
+      "case": "primitive_bad_signature:360:5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 520,
+      "leaves": 256,
+      "seconds": 10.016,
+      "case": "primitive_bad_signature:360:5,6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 30,
+      "nodes": 414,
+      "leaves": 203,
+      "seconds": 10.022,
+      "case": "primitive_bad_signature:360:6,8,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 481,
+      "leaves": 237,
+      "seconds": 10.023,
+      "case": "primitive_bad_signature:360:2,3,4,5,6,10,12,15,18,20,24,30,36,40,45,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 475,
+      "leaves": 235,
+      "seconds": 10.027,
+      "case": "primitive_bad_signature:360:2,3,4,5,6,10,12,15,18,20,24,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 513,
+      "leaves": 254,
+      "seconds": 10.026,
+      "case": "primitive_bad_signature:360:2,3,4,5,6,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 484,
+      "leaves": 238,
+      "seconds": 10.023,
+      "case": "primitive_bad_signature:360:2,3,4,5,6,10,12,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 482,
+      "leaves": 238,
+      "seconds": 10.006,
+      "case": "primitive_bad_signature:360:2,3,4,5,6,10,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 454,
+      "leaves": 225,
+      "seconds": 10.008,
+      "case": "primitive_bad_signature:360:2,3,4,5,6,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 473,
+      "leaves": 234,
+      "seconds": 10.008,
+      "case": "primitive_bad_signature:360:2,3,4,5,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 503,
+      "leaves": 251,
+      "seconds": 10.016,
+      "case": "primitive_bad_signature:360:2,3,4,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 401,
+      "leaves": 198,
+      "seconds": 10.017,
+      "case": "primitive_bad_signature:360:2,3,5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 488,
+      "leaves": 242,
+      "seconds": 10.023,
+      "case": "primitive_bad_signature:360:2,3,5,6,8,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 456,
+      "leaves": 227,
+      "seconds": 10.014,
+      "case": "primitive_bad_signature:360:2,3,5,6,8,10,12,15,18,20,24,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 488,
+      "leaves": 243,
+      "seconds": 10.003,
+      "case": "primitive_bad_signature:360:2,3,5,6,8,10,12,15,18,20,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 460,
+      "leaves": 227,
+      "seconds": 10.003,
+      "case": "primitive_bad_signature:360:2,3,5,6,8,10,12,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 472,
+      "leaves": 233,
+      "seconds": 10.017,
+      "case": "primitive_bad_signature:360:2,3,5,6,8,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 462,
+      "leaves": 230,
+      "seconds": 10.041,
+      "case": "primitive_bad_signature:360:2,3,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 187,
+      "leaves": 90,
+      "seconds": 4.089,
+      "case": "primitive_bad_signature:360:2,5,6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 487,
+      "leaves": 241,
+      "seconds": 10.011,
+      "case": "primitive_bad_signature:360:2,3,5,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 465,
+      "leaves": 231,
+      "seconds": 10.005,
+      "case": "primitive_bad_signature:360:2,4,5,6,9,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 487,
+      "leaves": 242,
+      "seconds": 10.016,
+      "case": "primitive_bad_signature:360:2,4,5,6,9,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 479,
+      "leaves": 237,
+      "seconds": 10.002,
+      "case": "primitive_bad_signature:360:2,5,6,8,9,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 484,
+      "leaves": 240,
+      "seconds": 10.002,
+      "case": "primitive_bad_signature:360:2,5,6,8,9,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 327,
+      "leaves": 164,
+      "seconds": 6.256,
+      "case": "primitive_bad_signature:360:3,4,5,6,8,10,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 484,
+      "leaves": 240,
+      "seconds": 10.012,
+      "case": "primitive_bad_signature:360:3,4,5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 374,
+      "leaves": 185,
+      "seconds": 10.014,
+      "case": "primitive_bad_signature:360:3,4,5,6,8,10,12,15,18,20,24,30,36,40,45,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 468,
+      "leaves": 233,
+      "seconds": 10.004,
+      "case": "primitive_bad_signature:360:3,4,5,6,8,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 474,
+      "leaves": 234,
+      "seconds": 10.02,
+      "case": "primitive_bad_signature:360:3,4,5,6,8,10,12,15,18,20,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 493,
+      "leaves": 244,
+      "seconds": 10.047,
+      "case": "primitive_bad_signature:360:3,4,5,6,8,10,12,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 515,
+      "leaves": 256,
+      "seconds": 10.002,
+      "case": "primitive_bad_signature:360:3,4,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 287,
+      "leaves": 144,
+      "seconds": 5.274,
+      "case": "primitive_bad_signature:360:4,6,8,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 554,
+      "leaves": 275,
+      "seconds": 10.016,
+      "case": "primitive_bad_signature:360:3,5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 547,
+      "leaves": 271,
+      "seconds": 10.008,
+      "case": "primitive_bad_signature:360:4,5,6,8,9,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 556,
+      "leaves": 275,
+      "seconds": 10.007,
+      "case": "primitive_bad_signature:360:4,5,6,8,9,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 556,
+      "leaves": 276,
+      "seconds": 10.235,
+      "case": "primitive_bad_signature:360:4,5,6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 489,
+      "leaves": 245,
+      "seconds": 10.234,
+      "case": "ranked_bad_signature:360:6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 15,
+      "nodes": 551,
+      "leaves": 276,
+      "seconds": 10.663,
+      "case": "ranked_bad_signature:360:5,6,9,10,12,15,18,20,24,30,36,40,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 501,
+      "leaves": 251,
+      "seconds": 10.379,
+      "case": "ranked_bad_signature:360:2,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 569,
+      "leaves": 285,
+      "seconds": 11.4,
+      "case": "ranked_bad_signature:360:4,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 35,
+      "leaves": 11,
+      "seconds": 0.628,
+      "case": "ranked_bad_signature:360:2,4,5,6,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 812,
+      "leaves": 402,
+      "seconds": 15.004,
+      "case": "ranked_bad_signature:360:4,5,6,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 15,
+      "nodes": 853,
+      "leaves": 422,
+      "seconds": 15.022,
+      "case": "ranked_bad_signature:360:3,5,6,10,12,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 753,
+      "leaves": 377,
+      "seconds": 13.913,
+      "case": "ranked_bad_signature:360:2,5,6,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 15,
+      "nodes": 651,
+      "leaves": 326,
+      "seconds": 12.08,
+      "case": "ranked_bad_signature:360:5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 15,
+      "nodes": 720,
+      "leaves": 356,
+      "seconds": 15.011,
+      "case": "ranked_bad_signature:360:6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 704,
+      "leaves": 350,
+      "seconds": 15.025,
+      "case": "ranked_bad_signature:360:2,4,5,6,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 661,
+      "leaves": 328,
+      "seconds": 15.008,
+      "case": "ranked_bad_signature:360:2,4,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 718,
+      "leaves": 355,
+      "seconds": 15.01,
+      "case": "ranked_bad_signature:360:2,5,6,8,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 672,
+      "leaves": 331,
+      "seconds": 15.025,
+      "case": "ranked_bad_signature:360:2,5,6,8,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 696,
+      "leaves": 345,
+      "seconds": 15.051,
+      "case": "ranked_bad_signature:360:2,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 415,
+      "leaves": 201,
+      "seconds": 8.405,
+      "case": "ranked_bad_signature:360:4,5,6,8,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 739,
+      "leaves": 366,
+      "seconds": 15.018,
+      "case": "ranked_bad_signature:360:2,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 736,
+      "leaves": 365,
+      "seconds": 15.036,
+      "case": "ranked_bad_signature:360:4,5,6,8,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 706,
+      "leaves": 348,
+      "seconds": 15.005,
+      "case": "ranked_bad_signature:360:4,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 751,
+      "leaves": 373,
+      "seconds": 15.003,
+      "case": "ranked_bad_signature:360:4,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 20,
+      "nodes": 778,
+      "leaves": 387,
+      "seconds": 15.015,
+      "case": "ranked_bad_signature:360:5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 15,
+      "nodes": 915,
+      "leaves": 458,
+      "seconds": 15.17,
+      "case": "ranked_bad_signature:360:3,5,6,10,12,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 15,
+      "nodes": 801,
+      "leaves": 401,
+      "seconds": 15.239,
+      "case": "ranked_bad_signature:360:6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 10,
+      "nodes": 941,
+      "leaves": 471,
+      "seconds": 16.838,
+      "case": "ranked_bad_signature:360:4,5,6,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 463,
+      "leaves": 232,
+      "seconds": 10.963,
+      "case": "ranked_bad_signature:360:2,3,4,5,6,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 432,
+      "leaves": 214,
+      "seconds": 12.01,
+      "case": "ranked_bad_signature:360:2,3,4,5,6,10,12,15,18,20,24,30,36,40,45,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 471,
+      "leaves": 232,
+      "seconds": 12.016,
+      "case": "ranked_bad_signature:360:2,3,4,5,6,10,12,15,18,20,24,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 498,
+      "leaves": 247,
+      "seconds": 12.022,
+      "case": "ranked_bad_signature:360:2,3,4,5,6,10,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 522,
+      "leaves": 258,
+      "seconds": 12.005,
+      "case": "ranked_bad_signature:360:2,3,4,5,6,10,12,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 28,
+      "leaves": 11,
+      "seconds": 0.473,
+      "case": "ranked_bad_signature:360:2,3,4,5,6,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 216,
+      "leaves": 107,
+      "seconds": 4.129,
+      "case": "ranked_bad_signature:360:2,3,4,5,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 320,
+      "leaves": 159,
+      "seconds": 6.518,
+      "case": "ranked_bad_signature:360:2,3,4,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 6,
+      "leaves": 1,
+      "seconds": 0.076,
+      "case": "ranked_bad_signature:360:2,3,5,6,8,10,12,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 564,
+      "leaves": 282,
+      "seconds": 12.015,
+      "case": "ranked_bad_signature:360:2,3,5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 563,
+      "leaves": 279,
+      "seconds": 12.005,
+      "case": "ranked_bad_signature:360:2,3,5,6,8,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 528,
+      "leaves": 263,
+      "seconds": 12.028,
+      "case": "ranked_bad_signature:360:2,3,5,6,8,10,12,15,18,20,24,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 579,
+      "leaves": 287,
+      "seconds": 12.01,
+      "case": "ranked_bad_signature:360:2,3,5,6,8,10,12,15,18,20,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 581,
+      "leaves": 289,
+      "seconds": 12.01,
+      "case": "ranked_bad_signature:360:2,3,5,6,8,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 496,
+      "leaves": 246,
+      "seconds": 9.8,
+      "case": "ranked_bad_signature:360:2,4,5,6,9,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 614,
+      "leaves": 304,
+      "seconds": 12.021,
+      "case": "ranked_bad_signature:360:2,3,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 590,
+      "leaves": 293,
+      "seconds": 12.024,
+      "case": "ranked_bad_signature:360:2,3,5,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 586,
+      "leaves": 292,
+      "seconds": 12.023,
+      "case": "ranked_bad_signature:360:2,4,5,6,9,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 211,
+      "leaves": 106,
+      "seconds": 4.712,
+      "case": "ranked_bad_signature:360:3,4,5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 503,
+      "leaves": 252,
+      "seconds": 10.831,
+      "case": "ranked_bad_signature:360:2,5,6,8,9,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 576,
+      "leaves": 286,
+      "seconds": 12.009,
+      "case": "ranked_bad_signature:360:2,5,6,8,9,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 156,
+      "leaves": 76,
+      "seconds": 3.479,
+      "case": "ranked_bad_signature:360:3,4,5,6,8,10,12,15,18,20,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 331,
+      "leaves": 163,
+      "seconds": 7.096,
+      "case": "ranked_bad_signature:360:3,4,5,6,8,10,12,15,18,20,24,30,36,40,45,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 566,
+      "leaves": 281,
+      "seconds": 12.137,
+      "case": "ranked_bad_signature:360:2,5,6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 297,
+      "leaves": 149,
+      "seconds": 6.407,
+      "case": "ranked_bad_signature:360:3,4,5,6,8,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 203,
+      "leaves": 99,
+      "seconds": 4.528,
+      "case": "ranked_bad_signature:360:3,4,5,6,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 169,
+      "leaves": 82,
+      "seconds": 3.454,
+      "case": "ranked_bad_signature:360:4,5,6,8,9,10,12,15,18,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 136,
+      "leaves": 65,
+      "seconds": 3.151,
+      "case": "ranked_bad_signature:360:4,5,6,9,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "LP_status_4: The HiGHS status code was not recognized. (HiGHS Status 15: model_status is Unknown; primal_status is Infeasible)"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 277,
+      "leaves": 139,
+      "seconds": 5.867,
+      "case": "ranked_bad_signature:360:4,5,6,8,9,10,12,15,18,20,24,30,36,45,60,72,90,120,180,360",
+      "state": "certified_infeasible"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 558,
+      "leaves": 277,
+      "seconds": 12.027,
+      "case": "ranked_bad_signature:360:3,4,5,6,8,10,12,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    },
+    {
+      "n": 360,
+      "m": 60,
+      "nodes": 608,
+      "leaves": 301,
+      "seconds": 12.006,
+      "case": "ranked_bad_signature:360:3,5,6,8,10,12,15,18,20,24,30,36,40,45,60,72,90,120,180,360",
+      "state": "unknown",
+      "unknown_reason": "budget"
+    }
+  ]
+}

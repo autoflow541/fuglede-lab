@@ -1,0 +1,123 @@
+{
+  "n": 360,
+  "sizes": [
+    10,
+    15,
+    20,
+    30,
+    60
+  ],
+  "seed": 20261202,
+  "requested": 10000000,
+  "batch_size": 4096,
+  "budget": 100000,
+  "backend": "cuda",
+  "device": "NVIDIA GeForce RTX 4060 Ti",
+  "generated": 10000000,
+  "proven_not_spectral": 9050328,
+  "spectral_and_tiling": 949672,
+  "inconclusive": 0,
+  "counterexamples": [],
+  "unresolved_examples": [],
+  "audit_checks": 9119,
+  "distinct_spectral_signatures": 4229,
+  "exact_tiling_searches": 0,
+  "digit_complements": 949672,
+  "digit_blocked_samples": 9050328,
+  "by_size": {
+    "10": {
+      "tested": 2000000,
+      "not_spectral": 1691628,
+      "spectral_and_tiling": 308372,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 1691628
+    },
+    "15": {
+      "tested": 2000000,
+      "not_spectral": 1787923,
+      "spectral_and_tiling": 212077,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 1787923
+    },
+    "20": {
+      "tested": 2000000,
+      "not_spectral": 1836206,
+      "spectral_and_tiling": 163794,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 1836206
+    },
+    "30": {
+      "tested": 2000000,
+      "not_spectral": 1847544,
+      "spectral_and_tiling": 152456,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 1847544
+    },
+    "60": {
+      "tested": 2000000,
+      "not_spectral": 1887027,
+      "spectral_and_tiling": 112973,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 1887027
+    }
+  },
+  "by_family": {
+    "tile_control": {
+      "tested": 20480,
+      "not_spectral": 0,
+      "spectral_and_tiling": 20480,
+      "inconclusive": 0,
+      "counterexamples": 0
+    },
+    "balanced_layers": {
+      "tested": 2007040,
+      "not_spectral": 1993112,
+      "spectral_and_tiling": 13928,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 1993112
+    },
+    "cycle_union": {
+      "tested": 2007040,
+      "not_spectral": 1798263,
+      "spectral_and_tiling": 208777,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 1798263
+    },
+    "sum_product": {
+      "tested": 1992320,
+      "not_spectral": 1447410,
+      "spectral_and_tiling": 544910,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 1447410
+    },
+    "mutated_tile": {
+      "tested": 1986560,
+      "not_spectral": 1825144,
+      "spectral_and_tiling": 161416,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 1825144
+    },
+    "uniform": {
+      "tested": 1986560,
+      "not_spectral": 1986399,
+      "spectral_and_tiling": 161,
+      "inconclusive": 0,
+      "counterexamples": 0,
+      "digit_blocked_samples": 1986399
+    }
+  },
+  "completed_requested": true,
+  "note": "Targeted sampled spectral-to-tile search; repeats possible. Unknown examples preserved up to 2000, not counted as counterexamples. Non-spectral sets are not tested for reverse direction.",
+  "elapsed_seconds": 179.609,
+  "cached_tiling_masks_this_session": 0,
+  "original_sha256": "ad35de44819e4197721eae6ec8862b62e31cdb306bc44f7807ae1a198618951d"
+}

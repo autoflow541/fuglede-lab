@@ -17,10 +17,123 @@ from delsarte_sieve import ramanujan
 from analytic_sieve import reasons
 
 
-def initial(n,m):
+def initial(n,m,case=None):
     ds,a,b,hi=model(n,m);k=len(hi);a=[list(row) for row in a];b=list(b);base=len(a)
     for j,h in enumerate(hi):
         row=[0]*k;row[j]=1;a.append(row);b.append(h)
+    if case is not None and case.startswith(('direct_support:','quotient_support:','bounded_direct_support:','bounded_quotient_support:','primitive_direct_support:','primitive_quotient_support:','bounded_bad_signature:','primitive_bad_signature:','ranked_bad_signature:')):
+        mode,raw_h,raw_z=case.split(':');ranked=mode.startswith('ranked_');primitive=mode.startswith('primitive_') or ranked;bounded=mode.startswith('bounded_') or primitive;mode=mode.removeprefix('bounded_').removeprefix('primitive_').removeprefix('ranked_');h=int(raw_h);z=tuple(map(int,raw_z.split(',')))
+        if h<2 or n%h or not z or z!=tuple(sorted(set(z))) or any(d<2 or h%d for d in z):raise ValueError('Invalid support')
+        a[base-1]=[0]*k;b[base-1]=0
+        if mode=='bad_signature':
+            if h!=n:raise ValueError('Signature must use the full group')
+            for d in ds:
+                if d in z:continue
+                # Missing zero order: E_d(A)>=phi(d) by the nonzero integral norm.
+                # Row orthogonality then prohibits any spectrum difference of order d.
+                row=[0]*k;row[3*len(ds)+ds.index(d)]=1;a.append(row);b.append(0)
+                row=[0]*k
+                for j,e in enumerate(ds):row[j]=-2*ramanujan(d,n//e)
+                a.append(row);b.append((m-1)*totient(d))
+        else:
+            for d in z:
+                row=[0]*k
+                for e in ds:
+                    if (mode=='direct_support' and e==d) or (mode=='quotient_support' and e//math.gcd(e,n//h)==d):row[2*len(ds)+ds.index(e)]=-1
+                a.append(row);b.append(-1)
+        if bounded:
+            from screen import factors
+            from nondivisor_search import vp
+            for d in ds:
+                capacity=min([m,d]+[d//p**max(0,vp(d,p)-vp(m,p)) for p in factors(d)])
+                q,r=divmod(m,capacity);upper=q*capacity*(capacity-1)//2+r*(r-1)//2
+                if upper>=m*(m-1)//2:continue
+                for s in (0,1):
+                    row=[0]*k
+                    for j,e in enumerate(ds):
+                        if d%e==0:row[s*len(ds)+j]=1
+                    a.append(row);b.append(upper)
+            # Galois block-rank divisibility: for r+t<=v_p(N),
+            # m divides every product of the two residue-layer sizes.
+            def min_pairs(q,step):
+                units=m//step;u,v=divmod(units,q)
+                return (q-v)*(step*u)*(step*u-1)//2+v*(step*(u+1))*(step*(u+1)-1)//2
+            if primitive:
+                for p in factors(n):
+                    for s in (0,1):
+                        row=[0]*k
+                        for j,d in enumerate(ds):
+                            if vp(d,p)==vp(n,p):row[(2+s)*len(ds)+j]=-1
+                        a.append(row);b.append(-1)
+            md=[d for d in range(1,m+1) if m%d==0 and (not primitive or 1<d<m)]
+            for p in factors(n):
+                for r in range(1,vp(n,p)):
+                    for t in range(1,vp(n,p)-r+1):
+                        if primitive and not md:
+                            a.append([0]*k);b.append(-1);continue
+                        pairs=[(min_pairs(p**r,d),min_pairs(p**t,m//d)) for d in md]
+                        if primitive:
+                            weights=tuple((u,v) for u in range(-3,4) for v in range(-3,4) if (u or v) and math.gcd(abs(u),abs(v))==1)
+                            def upper(step):return (m-step)*(m-step-1)//2+step*(step-1)//2
+                        else:weights=((1,1),(1,2),(2,1),(1,3),(3,1),(1,4),(4,1))
+                        for u,v in weights:
+                            if primitive:
+                                low=min(u*(min_pairs(p**r,d) if u>=0 else upper(d))+v*(min_pairs(p**t,m//d) if v>=0 else upper(m//d)) for d in md)
+                            else:
+                                low=min(u*x+v*y for x,y in pairs)
+                                if low<=u*min_pairs(p**r,1)+v*min_pairs(p**t,1):continue
+                            row=[0]*k
+                            for j,d in enumerate(ds):
+                                if (n//p**r)%d==0:row[j]=-u
+                                if (n//p**t)%d==0:row[len(ds)+j]=-v
+                            a.append(row);b.append(-low)
+        if ranked:
+            if n!=360 or m not in (10,15,20,30,60):raise ValueError('Rank profiles only configured for N360')
+            from rank_profiles import inequalities
+            for p,e,w,low in inequalities(m):
+                row=[0]*k
+                for s in (0,1):
+                    for r in range(1,e):
+                        for j,d in enumerate(ds):
+                            if (n//p**r)%d==0:row[s*len(ds)+j]-=w[s*(e-1)+r-1]
+                a.append(row);b.append(-low)
+    elif case is not None:
+        bad=case.startswith('bad_layer_support:')
+        projected=case.startswith('projected_bad_support:')
+        if n!=180 or (case=='unbalanced_5' and m not in (5,10,15,30)) or (case=='mixed_primary_layers' and m not in (10,15)) or (bad and m not in (10,15,30)) or (projected and m not in (2,3,4,6,9,12,18)) or (not bad and not projected and case not in ('unbalanced_5','mixed_primary_layers')):
+            raise ValueError('Unrecognized proof case')
+        a[base-1]=[0]*k;b[base-1]=0
+        if case=='unbalanced_5':
+            r=[0]*k
+            for j,d in enumerate(ds):r[j]=-2*ramanujan(5,n//d)
+            a.append(r);b.append(4*m-10)
+        elif projected:
+            z=tuple(map(int,case.split(':',1)[1].split(',')))
+            if not z or z!=tuple(sorted(set(z))) or any(d<2 or 36%d for d in z):raise ValueError('Invalid projected support')
+            h=len(ds)
+            for d in z:
+                r=[0]*k;r[2*h+ds.index(d)]=-1;r[2*h+ds.index(5*d)]=-1;a.append(r);b.append(-1)
+        else:
+            # Use the independently established layer balance for both sets.
+            h=len(ds)
+            for s in (0,1):
+                r=[0]*k
+                for j,d in enumerate(ds):r[s*h+j]=2*ramanujan(5,n//d)
+                a.append(r);b.append(-4*m)
+            if bad:
+                z=tuple(map(int,case.split(':',1)[1].split(',')))
+                if not z or z!=tuple(sorted(set(z))) or any(d<2 or 36%d for d in z):raise ValueError('Invalid bad support')
+                for d in z:
+                    # A positive difference forces its binary indicator to one.
+                    r=[0]*k;r[2*h+ds.index(d)]=-1;a.append(r);b.append(-1)
+            else:
+                p=m//5
+                # Same-five-layer pairs with primary orders p AND p^2.
+                for j in (1,2):
+                    r=[0]*k
+                    for i,d in enumerate(ds):
+                        if 36%d==0 and d%(p**j)==0 and d%(p**(j+1))!=0:r[i]=-1
+                    a.append(r);b.append(-1)
     return ds,a,b,hi,base
 
 
@@ -35,16 +148,28 @@ def verify_leaf(a,b,weights):
 def farkas(a,b,base,k):
     # A^T y>=0, y>=0, sum y=1. Minimize b^T y.
     arr=np.asarray(a,dtype=float)
-    r=linprog(b,A_ub=-arr.T,b_ub=np.zeros(k),A_eq=np.ones((1,len(b))),b_eq=[1],bounds=(0,None),method='highs')
-    if not r.success or r.fun>=-1e-10:return None
-    for den in (10**5,10**8,10**12):
-        y=[max(Q(0),Q(float(v)).limit_denominator(den)) for v in r.x]
-        # Exact repair using the original upper bound rows (+unit vector).
-        for j in range(k):
-            deficit=-sum(y[i]*a[i][j] for i in range(len(y)) if y[i] and a[i][j])
-            if deficit>0:y[base+j]+=deficit
-        weights=[[i,str(v)] for i,v in enumerate(y) if v]
-        if verify_leaf(a,b,weights):return weights
+    def recover(r,scales):
+        if not r.success or r.fun>=-1e-14:return None
+        for den in (10**5,10**8,10**12):
+            y=[max(Q(0),Q(float(v)).limit_denominator(den))/int(s) for v,s in zip(r.x,scales)]
+            for j in range(k):
+                deficit=-sum(y[i]*a[i][j] for i in range(len(y)) if y[i] and a[i][j])
+                if deficit>0:y[base+j]+=deficit
+            weights=[[i,str(v)] for i,v in enumerate(y) if v]
+            if verify_leaf(a,b,weights):return weights
+        return None
+    opts={'primal_feasibility_tolerance':1e-9,'dual_feasibility_tolerance':1e-9}
+    r=linprog(b,A_ub=-arr.T,b_ub=np.zeros(k),A_eq=np.ones((1,len(b))),b_eq=[1],bounds=(0,None),method='highs',options=opts)
+    cert=recover(r,[1]*len(b))
+    if cert is not None:return cert
+    # Numerically difficult leaves: normalize integer rows and reconstruct in
+    # original coordinates. Every candidate is still checked exactly.
+    scales=[max(1,abs(v),max(map(abs,row))) for row,v in zip(a,b)]
+    scaled=arr/np.asarray(scales)[:,None];rhs=np.asarray(b,dtype=float)/scales
+    for method in ('highs-ds','highs-ipm'):
+        r=linprog(rhs,A_ub=-scaled.T,b_ub=np.zeros(k),A_eq=np.ones((1,len(b))),b_eq=[1],bounds=(0,None),method=method,options=opts)
+        cert=recover(r,scales)
+        if cert is not None:return cert
     return None
 
 
@@ -53,18 +178,18 @@ def branch_row(k,j,cut,upper):
     return a,cut if upper else -cut-1
 
 
-def prove(n,m,node_limit=10000,seconds=30):
-    ds,root_a,root_b,hi,base=initial(n,m);k=len(hi);h=len(ds);start=time.monotonic();nodes=0;leaves=0
+def prove(n,m,node_limit=10000,seconds=30,case=None):
+    ds,root_a,root_b,hi,base=initial(n,m,case);k=len(hi);h=len(ds);start=time.monotonic();nodes=0;leaves=0;unknown_reason=None
     def rec(a,b):
-        nonlocal nodes,leaves
-        if nodes>=node_limit or time.monotonic()-start>=seconds:return None
+        nonlocal nodes,leaves,unknown_reason
+        if nodes>=node_limit or time.monotonic()-start>=seconds:unknown_reason="budget";return None
         nodes+=1
-        r=linprog(np.zeros(k),A_ub=csr_matrix(a),b_ub=b,bounds=(0,None),method='highs',options={'time_limit':max(.01,seconds-(time.monotonic()-start))})
+        r=linprog(np.zeros(k),A_ub=csr_matrix(a),b_ub=b,bounds=(0,None),method='highs',options={'time_limit':max(.01,seconds-(time.monotonic()-start)),'primal_feasibility_tolerance':1e-9,'dual_feasibility_tolerance':1e-9})
         if r.status==2:
             cert=farkas(a,b,base,k)
-            if cert is None:return None
+            if cert is None:unknown_reason="farkas_reconstruction";return None
             leaves+=1;return {'farkas':cert}
-        if not r.success:return None
+        if not r.success:unknown_reason=f"LP_status_{r.status}: {r.message}";return None
         x=r.x
         # Branch on the positive-difference indicator of the largest conflicting
         # Fourier energy first, rather than branching arbitrarily on counts.
@@ -82,7 +207,7 @@ def prove(n,m,node_limit=10000,seconds=30):
             if not frac:
                 ints=[int(round(v)) for v in x]
                 if exact_valid(a,b,hi,ints):return {'feasible':ints}
-                return None
+                unknown_reason='invalid_rounded_LP_solution';return None
             _,j,cut=max(frac)
         l,bl=branch_row(k,j,cut,True);r,br=branch_row(k,j,cut,False)
         left=rec(a+[l],b+[bl])
@@ -91,7 +216,8 @@ def prove(n,m,node_limit=10000,seconds=30):
         if right is None or 'feasible' in right:return right
         return {'j':j,'cut':cut,'le':left,'gt':right}
     tree=rec(root_a,root_b);out={'n':n,'m':m,'nodes':nodes,'leaves':leaves,'seconds':round(time.monotonic()-start,3)}
-    if tree is None:out['state']='unknown'
+    if case is not None:out['case']=case
+    if tree is None:out.update(state='unknown',unknown_reason=unknown_reason)
     elif 'feasible' in tree:out.update(state='relaxation_feasible',histogram=tree['feasible'])
     else:
         out.update(state='certified_infeasible',proof=tree)
@@ -101,7 +227,7 @@ def prove(n,m,node_limit=10000,seconds=30):
 
 def verify(report):
     try:
-        n,m=report['n'],report['m'];ds,a,b,hi,base=initial(n,m);k=len(hi)
+        n,m=report['n'],report['m'];ds,a,b,hi,base=initial(n,m,report.get('case'));k=len(hi)
         def rec(node,a,b):
             if 'farkas' in node:return verify_leaf(a,b,node['farkas'])
             j,cut=node['j'],node['cut']
