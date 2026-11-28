@@ -21,8 +21,8 @@ def initial(n,m,case=None):
     ds,a,b,hi=model(n,m);k=len(hi);a=[list(row) for row in a];b=list(b);base=len(a)
     for j,h in enumerate(hi):
         row=[0]*k;row[j]=1;a.append(row);b.append(h)
-    if case is not None and case.startswith(('direct_support:','quotient_support:','bounded_direct_support:','bounded_quotient_support:','primitive_direct_support:','primitive_quotient_support:','bounded_bad_signature:','primitive_bad_signature:','ranked_bad_signature:','conditioned_bad_signature:','ranked_direct_support:','ranked_unbalanced_5:','ranked_balanced_support:')):
-        mode,raw_h,raw_z=case.split(':');conditioned=mode.startswith('conditioned_');ranked=mode.startswith('ranked_') or conditioned;primitive=mode.startswith('primitive_') or ranked;bounded=mode.startswith('bounded_') or primitive;mode=mode.removeprefix('bounded_').removeprefix('primitive_').removeprefix('ranked_').removeprefix('conditioned_');h=int(raw_h);z=tuple(map(int,raw_z.split(',')))
+    if case is not None and case.startswith(('direct_support:','quotient_support:','bounded_direct_support:','bounded_quotient_support:','primitive_direct_support:','primitive_quotient_support:','bounded_bad_signature:','primitive_bad_signature:','ranked_bad_signature:','conditioned_bad_signature:','ranked_direct_support:','ranked_unbalanced_5:','ranked_balanced_support:','rankone_direct_support:','rankone_unbalanced_5:','rankone_balanced_support:')):
+        mode,raw_h,raw_z=case.split(':');conditioned=mode.startswith('conditioned_');rankone=mode.startswith('rankone_');ranked=mode.startswith('ranked_') or conditioned or rankone;primitive=mode.startswith('primitive_') or ranked;bounded=mode.startswith('bounded_') or primitive;mode=mode.removeprefix('bounded_').removeprefix('primitive_').removeprefix('ranked_').removeprefix('conditioned_').removeprefix('rankone_');h=int(raw_h);z=tuple(map(int,raw_z.split(',')))
         if h<2 or n%h or not z or z!=tuple(sorted(set(z))) or any(d<2 or h%d for d in z):raise ValueError('Invalid support')
         a[base-1]=[0]*k;b[base-1]=0
         if mode=='bad_signature':
@@ -108,6 +108,15 @@ def initial(n,m,case=None):
                         for j,d in enumerate(ds):
                             if (n//p**r)%d==0:row[s*len(ds)+j]-=w[s*(e-1)+r-1]
                 a.append(row);b.append(-low)
+        if rankone:
+            if (n,m)!=(360,30):raise ValueError('Rank-one model is configured for N360,m30')
+            from rankone_bounds import inequalities as rankone_inequalities
+            for side,w,low in rankone_inequalities():
+                rr=[0]*k
+                for s,r,coef in ((0,2,w[0]),(0,4,w[1]),(1,2,w[2]),(1,4,w[3]),(side,6,w[4]),(side,10,w[4])):
+                    for j,d in enumerate(ds):
+                        if (n//r)%d==0:rr[s*len(ds)+j]-=coef
+                a.append(rr);b.append(-low)
     elif case is not None:
         bad=case.startswith('bad_layer_support:')
         projected=case.startswith('projected_bad_support:')
@@ -193,7 +202,7 @@ def prove(n,m,node_limit=10000,seconds=30,case=None,profile_branch=False):
     ds,root_a,root_b,hi,base=initial(n,m,case);k=len(hi);h=len(ds);start=time.monotonic();nodes=0;leaves=0;unknown_reason=None
     profile_forms=[]
     if profile_branch:
-        if n!=360 or not case or not case.startswith(('ranked_bad_signature:','conditioned_bad_signature:','ranked_direct_support:','ranked_unbalanced_5:','ranked_balanced_support:')):raise ValueError('Profile branching requires ranked N360 case')
+        if n!=360 or not case or not case.startswith(('ranked_bad_signature:','conditioned_bad_signature:','ranked_direct_support:','ranked_unbalanced_5:','ranked_balanced_support:','rankone_direct_support:','rankone_unbalanced_5:','rankone_balanced_support:')):raise ValueError('Profile branching requires ranked N360 case')
         from rank_profiles import joint_points,conditioned_points
         for p,e in ((2,3),(3,2)):
             pts=conditioned_points(m,p,e,tuple(map(int,case.split(':')[2].split(',')))) if case.startswith('conditioned_') else joint_points(m,p,e,True)
