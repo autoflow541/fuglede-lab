@@ -125,9 +125,21 @@ def clique_exists(size, allowed):
 
 
 if __name__ == "__main__":
+    import sys
+    problems = 0
     for m in (22, 33, 66):
         c, f = profiles(m)
-        print(f"m={m} cap={c} surviving (q, rows, cols):", f)
+        print(f"m={m} cap={c} raw trace profiles (q, rows, cols):", f)
+        for q, a, b in f:
+            balanced = len(set(a)) == 1 and len(set(b)) == 1
+            if balanced and q == m // 11:
+                continue
+            if not balanced and m > N:
+                # Fact 3: an unbalanced side forces m distinct projections into Z_36.
+                print(f"  q={q} unbalanced profile excluded by injectivity: {m} > {N}")
+                continue
+            problems += 1
+            print("  UNEXPECTED profile", (q, a, b))
     for k in (2, 3, 6):
         sets = [(0,) + s for s in combinations(range(1, N), k - 1)]
         Z = {S: zero_orders(S) for S in sets}
@@ -145,3 +157,8 @@ if __name__ == "__main__":
                 bad += 1
                 print("  no complement for mask", sorted(zl), Ls[:3])
         print(f"k={k}: {len(spectra)} normalized spectra, {len(masks)} distinct masks, failures={bad}")
+        problems += bad
+    if problems:
+        print(f"FAILED: {problems} problem(s)")
+        sys.exit(1)
+    print("OK")

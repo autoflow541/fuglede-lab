@@ -3,6 +3,7 @@ Only m = p*k <= 36 can have an unbalanced side. Run from the repository root."""
 import importlib.util, sys
 spec = importlib.util.spec_from_file_location("c", "scripts/check-n36p-complements.py"); c = importlib.util.module_from_spec(spec); spec.loader.exec_module(c)
 cap = c.cap
+open_total = 0
 def parts(total, n, lo, hi):
     if n == 0:
         if total == 0: yield ()
@@ -25,3 +26,8 @@ for p in (11, 13, 17, 19, 23, 29, 31):
                         if not (len(set(a)) == 1 and len(set(b)) == 1 and q == k):
                             surv.append((q, a, b))
         print(p, k, m, 'cap', c, 'open:', surv)
+        open_total += len(surv)
+if open_total:
+    print(f'FAILED: {open_total} unexpected profile(s)')
+    sys.exit(1)
+print('OK')
