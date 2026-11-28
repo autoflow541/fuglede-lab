@@ -60,3 +60,25 @@ def inequalities(m):
         assert all(len(w)==2*(e-1) and any(w) and all(type(x)==int for x in w) for w in dirs)
         for w,low in directional_bounds(m,p,e,True,dirs):out.append((p,e,w,low))
     return tuple(out)
+
+@lru_cache(None)
+def conditioned_points(m,p,e,allowed):
+    """Restrict A profiles by pure Fourier orders excluded from its zero mask."""
+    pts=joint_points(m,p,e,True)
+    def valid(q):
+        counts=(comb(m,2),*q[:e-1])
+        return all(p**r in allowed or p**r*(m+2*counts[r])>p**(r-1)*(m+2*counts[r-1]) for r in range(1,e))
+    return tuple(q for q in pts if valid(q))
+
+@lru_cache(None)
+def conditioned_inequalities(m,allowed):
+    import json
+    from pathlib import Path
+    cfg=json.loads(Path(__file__).with_name('n360_rank_directions.json').read_text())
+    out=[]
+    for p,e in ((2,3),(3,2)):
+        pts=conditioned_points(m,p,e,allowed)
+        if not pts:return ((p,e,(0,)*(2*(e-1)),1),)
+        for w in cfg[f'{m}:{p}:{e}']:
+            out.append((p,e,tuple(w),min(sum(v*x for v,x in zip(w,q)) for q in pts)))
+    return tuple(out)

@@ -1,10 +1,10 @@
 import itertools,math,random,unittest
 from collections import Counter
 from n360_signature_proof import maximal_bad,case_name,SIZES,verify_delsarte,delsarte_cases
-from verify_coupled_certificates import divs,primes,exponent,reachable,c,phi,constraints
+from verify_coupled_certificates import divs,primes,exponent,reachable,c,phi,constraints,layer_split_rows
 from coupled_proof import initial
 from multiorder_search import Signatures64
-from rank_profiles import joint_points,compositions,inequalities
+from rank_profiles import joint_points,compositions,inequalities,conditioned_points
 
 class SignatureProofTests(unittest.TestCase):
     def test_small_exhaustive_coverage(self):
@@ -48,6 +48,24 @@ class SignatureProofTests(unittest.TestCase):
             for primitive,ranked in ((False,False),(True,False),(False,True)):
                 case=case_name(z,primitive,ranked);_,a,b,_,_=initial(360,m,case)
                 self.assertEqual((a,b),constraints(360,m,case))
+    def test_conditioned_profiles(self):
+        for m in (10,15,20,30,60):
+            for z in maximal_bad(360,m):
+                for p,e in ((2,3),(3,2)):
+                    pts=joint_points(m,p,e,True)
+                    got=set(conditioned_points(m,p,e,z))
+                    expected=set()
+                    for q in pts:
+                        counts=(math.comb(m,2),*q[:e-1]);energy=[p**r*(m+2*counts[r])-p**(r-1)*(m+2*counts[r-1]) for r in range(1,e)]
+                        if all(p**r in z or energy[r-1]>0 for r in range(1,e)):expected.add(q)
+                    self.assertEqual(got,expected)
+                case=case_name(z,conditioned=True);_,a,b,_,_=initial(360,m,case)
+                self.assertEqual((a,b),constraints(360,m,case))
+    def test_layer_split(self):
+        case=case_name(maximal_bad(360,20)[0],ranked=True)
+        a,lo,b,hi=layer_split_rows(360,20,case,[2,0,1,90,94]);self.assertEqual((lo,hi),(90,-94));self.assertEqual(a,[-v for v in b])
+        with self.assertRaises(ValueError):layer_split_rows(360,20,case,[2,0,1,90,106])
+        with self.assertRaises(ValueError):layer_split_rows(360,20,case_name(maximal_bad(360,20)[0]),[2,0,1,90,94])
     def test_delsarte(self):
         r=delsarte_cases();self.assertEqual(len(r),6);self.assertTrue(all(verify_delsarte(x) for x in r))
 

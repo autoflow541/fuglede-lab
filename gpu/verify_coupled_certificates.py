@@ -68,7 +68,7 @@ def constraints(n,m,case=None):
             if lower:row([(off+j,-1) for j,e in enumerate(ds) if d%e==0],-lower)
     if case is None:row([(j,-j) for j in range(h)]+[(h+j,j) for j in range(h)],0)
     elif n==180 and ((case=='unbalanced_5' and m in (5,10,15,30)) or (case=='mixed_primary_layers' and m in (10,15)) or (isinstance(case,str) and case.startswith('bad_layer_support:') and m in (10,15,30)) or (isinstance(case,str) and case.startswith('projected_bad_support:') and m in (2,3,4,6,9,12,18))):row([],0)
-    elif isinstance(case,str) and case.startswith(('direct_support:','quotient_support:','bounded_direct_support:','bounded_quotient_support:','primitive_direct_support:','primitive_quotient_support:','bounded_bad_signature:','primitive_bad_signature:','ranked_bad_signature:')):row([],0)
+    elif isinstance(case,str) and case.startswith(('direct_support:','quotient_support:','bounded_direct_support:','bounded_quotient_support:','primitive_direct_support:','primitive_quotient_support:','bounded_bad_signature:','primitive_bad_signature:','ranked_bad_signature:','conditioned_bad_signature:','ranked_direct_support:','ranked_unbalanced_5:','ranked_balanced_support:')):row([],0)
     else:raise ValueError('Unrecognized proof case')
     for i,v in enumerate(bounds):row([(i,1)],v)
     if case=='unbalanced_5':
@@ -88,8 +88,8 @@ def constraints(n,m,case=None):
         z=tuple(map(int,case.split(':',1)[1].split(',')))
         if not z or z!=tuple(sorted(set(z))) or any(d<2 or 36%d for d in z):raise ValueError('Invalid projected support')
         for d in z:row([(2*h+ds.index(d),-1),(2*h+ds.index(5*d),-1)],-1)
-    elif isinstance(case,str) and case.startswith(('direct_support:','quotient_support:','bounded_direct_support:','bounded_quotient_support:','primitive_direct_support:','primitive_quotient_support:','bounded_bad_signature:','primitive_bad_signature:','ranked_bad_signature:')):
-        mode,raw_h,raw_z=case.split(':');ranked=mode.startswith('ranked_');primitive=mode.startswith('primitive_') or ranked;bounded=mode.startswith('bounded_') or primitive;mode=mode.removeprefix('bounded_').removeprefix('primitive_').removeprefix('ranked_');group=int(raw_h);z=tuple(map(int,raw_z.split(',')))
+    elif isinstance(case,str) and case.startswith(('direct_support:','quotient_support:','bounded_direct_support:','bounded_quotient_support:','primitive_direct_support:','primitive_quotient_support:','bounded_bad_signature:','primitive_bad_signature:','ranked_bad_signature:','conditioned_bad_signature:','ranked_direct_support:','ranked_unbalanced_5:','ranked_balanced_support:')):
+        mode,raw_h,raw_z=case.split(':');conditioned=mode.startswith('conditioned_');ranked=mode.startswith('ranked_') or conditioned;primitive=mode.startswith('primitive_') or ranked;bounded=mode.startswith('bounded_') or primitive;mode=mode.removeprefix('bounded_').removeprefix('primitive_').removeprefix('ranked_').removeprefix('conditioned_');group=int(raw_h);z=tuple(map(int,raw_z.split(',')))
         if group<2 or n%group or not z or z!=tuple(sorted(set(z))) or any(d<2 or group%d for d in z):raise ValueError('Invalid support')
         if mode=='bad_signature':
             if group!=n:raise ValueError('Signature must use the full group')
@@ -97,9 +97,15 @@ def constraints(n,m,case=None):
                 if d not in z:
                     row([(3*h+i,1)],0)
                     row([(j,-2*c(d,n//e)) for j,e in enumerate(ds)],(m-1)*phi(d))
+        elif mode=='unbalanced_5':
+            if n!=360 or group!=n or z!=(5,) or m%5:raise ValueError('Invalid balance case')
+            row([(j,-2*c(5,n//d)) for j,d in enumerate(ds)],4*m-10)
         else:
+            if mode=='balanced_support':
+                if n!=360 or group!=72 or m%5:raise ValueError('Invalid balanced support')
+                for side in (0,1):row([(side*h+j,2*c(5,n//d)) for j,d in enumerate(ds)],-4*m)
             for d in z:
-                row([(2*h+i,-1) for i,e in enumerate(ds) if (mode=='direct_support' and e==d) or (mode=='quotient_support' and e//math.gcd(e,n//group)==d)],-1)
+                row([(2*h+i,-1) for i,e in enumerate(ds) if (mode in ('direct_support','balanced_support') and e==d) or (mode=='quotient_support' and e//math.gcd(e,n//group)==d)],-1)
         if bounded:
             for d in ds:
                 capacity=min([m,d]+[d//(p**max(0,exponent(d,p)-exponent(m,p))) for p in primes(d)])
@@ -131,10 +137,24 @@ def constraints(n,m,case=None):
                             row([(i,-u) for i,d in enumerate(ds) if (n//p**r)%d==0]+[(h+i,-v) for i,d in enumerate(ds) if (n//p**t)%d==0],-low)
         if ranked:
             if n!=360 or m not in (10,15,20,30,60):raise ValueError('Rank profiles only configured for N360')
-            from rank_profiles import inequalities
-            for p,e,w,low in inequalities(m):
+            from rank_profiles import inequalities,conditioned_inequalities
+            for p,e,w,low in (conditioned_inequalities(m,z) if conditioned else inequalities(m)):
                 row([(s*h+j,-w[s*(e-1)+r-1]) for s in (0,1) for r in range(1,e) for j,d in enumerate(ds) if (n//p**r)%d==0],-low)
     return A,B
+
+def layer_split_rows(n,m,case,split):
+    if n!=360 or not isinstance(case,str) or not case.startswith(('ranked_bad_signature:','conditioned_bad_signature:','ranked_direct_support:','ranked_unbalanced_5:','ranked_balanced_support:')):raise ValueError('Invalid layer split case')
+    if len(split)!=5 or any(type(x)!=int for x in split):raise ValueError('Invalid layer split fields')
+    p,side,depth,lo,hi=split;e=exponent(n,p) if p in (2,3) else 0
+    if side not in (0,1) or not 1<=depth<e or lo>=hi:raise ValueError('Invalid split bounds')
+    from rank_profiles import joint_points,conditioned_points
+    pts=conditioned_points(m,p,e,tuple(map(int,case.split(':')[2].split(',')))) if case.startswith('conditioned_') else joint_points(m,p,e,True)
+    values={q[side*(e-1)+depth-1] for q in pts}
+    if lo not in values or hi not in values or any(lo<v<hi for v in values):raise ValueError('Split excludes possible profile')
+    ds=divs(n)[1:];h=len(ds);row=[0]*(4*h)
+    for j,d in enumerate(ds):
+        if (n//p**depth)%d==0:row[side*h+j]=1
+    return row,lo,[-v for v in row],-hi
 
 def verify(r):
     try:
@@ -150,6 +170,12 @@ def verify(r):
                 den=math.lcm(*(w.denominator for i,w in weights))
                 ys=[(i,w.numerator*(den//w.denominator)) for i,w in weights]
                 return sum(B[i]*w for i,w in ys)<0 and all(sum(A[i][j]*w for i,w in ys)>=0 for j in range(k))
+            if 'layer_split' in t:
+                a,lo,b,hi=layer_split_rows(r['n'],r['m'],r.get('case'),t['layer_split'])
+                A.append(a);B.append(lo);ok=walk(t['le']);A.pop();B.pop()
+                if not ok:return False
+                A.append(b);B.append(hi);ok=walk(t['gt']);A.pop();B.pop()
+                return ok
             j,cut=t['j'],t['cut']
             if type(j)!=int or type(cut)!=int or not 0<=j<k:return False
             a=[0]*k;a[j]=1;A.append(a);B.append(cut)

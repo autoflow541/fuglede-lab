@@ -38,3 +38,11 @@ For a fixed pattern A in Z_N: a tiling decision is an exact-cover search over tr
 - 72-step example: https://alpof.wordpress.com/2018/07/22/rhythmic-canons-6/
 
 Research prototype; no proof of the general conjecture is claimed.
+
+## Music export and deployment
+
+`python scripts/make-fuglede-midi.py Fuglede_720_B_Minor_Canon.mid` creates an original four-instrument MIDI canon from an exact 720-step Vuza witness recorded in the RTX 4060 Ti experiments. Every sixteenth-note position is covered once by the combined canon entries; pitches are an artistic mapping of the exact spectrum to B natural minor. 36 bars of 5/4 at 90 BPM, MIDI format 1.
+
+The GitHub Pages workflow builds and tests the app and deploys only `web/index.html`. Enable the GitHub Actions Pages source in the repository settings if supported by its visibility and plan. The research archives are not included in the static site artifact.
+
+See `research/N360-PHASE18.md` and `research/ODD-PRIME-SQUARE-ELIMINATION.md` for the latest proof candidates; independent review remains essential.
