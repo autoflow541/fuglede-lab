@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Order 360 cardinality audit · Fuglede Lab</title><style>:root{color-scheme:dark;--bg:#0b1018;--panel:#141d2b;--line:#29364b;--fg:#ecf2ff;--muted:#a4b2c8;--accent:#6ee7c6;--blue:#9ab9ff}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font:1rem/1.65 system-ui,sans-serif}main,nav{max-width:54rem;margin:0 auto;padding-inline:clamp(1rem,4vw,2.2rem)}nav{padding-top:1.5rem}main{padding-block:1.25rem 4rem}h1{margin:0 0 1.3rem;max-width:22ch;font-size:clamp(2rem,5vw,2.7rem);letter-spacing:-.045em;line-height:1.13}h2{font-size:1.3rem;color:var(--accent);margin:2rem 0 .45rem}p{margin:.8rem 0 1rem}a{color:var(--blue);text-underline-offset:.2em}a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}table{border-collapse:collapse;width:100%;margin:1.7rem 0;font-variant-numeric:tabular-nums}caption{text-align:left;color:var(--accent);font-weight:700;padding-bottom:.65rem}thead{background:var(--panel)}th,td{text-align:left;vertical-align:top;padding:.53rem .7rem;border-bottom:1px solid var(--line)}tbody th,td:nth-child(2){text-align:right}thead th:nth-child(-n+2){text-align:right}ul{padding-left:1.4rem}li+li{margin-top:.4rem}@media(max-width:38rem){th,td{padding:.45rem .28rem}thead th{font-size:.92rem}}@media print{:root{color-scheme:light;--bg:white;--fg:black;--line:#bbb;--accent:#142738;--blue:#263849;--panel:#eee}nav{display:none}main{max-width:none;padding:0}tr{break-inside:avoid}}</style></head><body><nav aria-label="Site"><a href="./">Back to Fuglede Lab</a></nav><main><h1 id="cardinality-audit-for-the-cyclic-group-of-order-360">Cardinality audit for the cyclic group of order 360</h1>
+<p><strong>Status.</strong> Spectral-to-tile at order 360 and size 30 is a computer-assisted proof candidate. Claude reports a complete replay of 46 direct primitive-support cases, a recheck of the nonprimitive descent, and the merger of PR #5. The following ledger accounts for all positive cardinalities through 360, conditional on the cited reductions and the earlier order-180 proof candidate. Human mathematical review and priority assessment are pending.</p>
+<p>For the order-72 route, Tan–Zhang Theorem 2.3 removes the order-five coordinate when 5 does not divide the size. Kiss–Malikiosis–Somlai–Vizer covers the resulting group of order 72. An injective projection of the spectral set allows a quotient complement to lift by taking its full inverse image.</p>
+<table>
+<caption>Divisors of 360 and their tiling routes</caption><thead>
+<tr class="header">
+<th scope="col">Size</th>
+<th scope="col">Tiling index</th>
+<th scope="col">Spectral-to-tiling route</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th scope="row">1</th>
+<td>360</td>
+<td>A singleton tiles by all 360 translations.</td>
+</tr>
+<tr class="even">
+<th scope="row">2</th>
+<td>180</td>
+<td>Remove the 5-coordinate, apply the order-72 theorem, and lift.</td>
+</tr>
+<tr class="odd">
+<th scope="row">3</th>
+<td>120</td>
+<td>Remove the 5-coordinate, apply the order-72 theorem, and lift.</td>
+</tr>
+<tr class="even">
+<th scope="row">4</th>
+<td>90</td>
+<td>Remove the 5-coordinate, apply the order-72 theorem, and lift.</td>
+</tr>
+<tr class="odd">
+<th scope="row">5</th>
+<td>72</td>
+<td>Prime-cardinality block-rank descent at the repeated primes gives orders 180, 90, then 30. Tan–Zhang removes the 3-coordinate at order 30. The resulting 5-set tiles the 10-cycle.</td>
+</tr>
+<tr class="even">
+<th scope="row">6</th>
+<td>60</td>
+<td>Remove the 5-coordinate, apply the order-72 theorem, and lift.</td>
+</tr>
+<tr class="odd">
+<th scope="row">8</th>
+<td>45</td>
+<td>Remove the 5-coordinate, apply the order-72 theorem, and lift.</td>
+</tr>
+<tr class="even">
+<th scope="row">9</th>
+<td>40</td>
+<td>Remove the 5-coordinate, apply the order-72 theorem, and lift.</td>
+</tr>
+<tr class="odd">
+<th scope="row">10</th>
+<td>36</td>
+<td>Phase 16 covers all seven maximal bad signatures for primitive pairs, with separate descent for nonprimitive pairs.</td>
+</tr>
+<tr class="even">
+<th scope="row">12</th>
+<td>30</td>
+<td>Remove the 5-coordinate, apply the order-72 theorem, and lift.</td>
+</tr>
+<tr class="odd">
+<th scope="row">15</th>
+<td>24</td>
+<td>Phase 16 covers all five maximal bad signatures for primitive pairs, with separate descent for nonprimitive pairs.</td>
+</tr>
+<tr class="even">
+<th scope="row">18</th>
+<td>20</td>
+<td>Remove the 5-coordinate, apply the order-72 theorem, and lift.</td>
+</tr>
+<tr class="odd">
+<th scope="row">20</th>
+<td>18</td>
+<td>Phase 18 odd-prime-square elimination removes the 9-coordinate. Apply Malikiosis–Kolountzakis at order 40 and lift.</td>
+</tr>
+<tr class="even">
+<th scope="row">24</th>
+<td>15</td>
+<td>Remove the 5-coordinate, apply the order-72 theorem, and lift.</td>
+</tr>
+<tr class="odd">
+<th scope="row">30</th>
+<td>12</td>
+<td>Phase 20 covers all 46 primitive direct supports. Nonprimitive pairs descend to order 180, 120 or 72.</td>
+</tr>
+<tr class="even">
+<th scope="row">36</th>
+<td>10</td>
+<td>Remove the 5-coordinate, apply the order-72 theorem, and lift.</td>
+</tr>
+<tr class="odd">
+<th scope="row">40</th>
+<td>9</td>
+<td>Prime-power-index lemma, with index 9.</td>
+</tr>
+<tr class="even">
+<th scope="row">45</th>
+<td>8</td>
+<td>Prime-power-index lemma, with index 8.</td>
+</tr>
+<tr class="odd">
+<th scope="row">60</th>
+<td>6</td>
+<td>Phase 18 covers all 16 primitive direct supports. At orders 180 and 120 the index is prime, and the tree bound excludes size 60 at order 72.</td>
+</tr>
+<tr class="even">
+<th scope="row">72</th>
+<td>5</td>
+<td>Prime-power-index lemma, with index 5.</td>
+</tr>
+<tr class="odd">
+<th scope="row">90</th>
+<td>4</td>
+<td>Prime-power-index lemma, with index 4.</td>
+</tr>
+<tr class="even">
+<th scope="row">120</th>
+<td>3</td>
+<td>Prime-power-index lemma, with index 3.</td>
+</tr>
+<tr class="odd">
+<th scope="row">180</th>
+<td>2</td>
+<td>Prime-power-index lemma, with index 2.</td>
+</tr>
+<tr class="even">
+<th scope="row">360</th>
+<td>1</td>
+<td>The full group tiles with one translation.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="coverage-of-all-other-cardinalities">Coverage of all other cardinalities</h2>
+<p>There are 336 positive nondivisors. For the 276 coprime to 5, projecting to the 72-cycle would give a tile whose size divides 72, an impossibility. For the other 60, use the primary-tree bounds m ≤ 45 gcd(m,8) and m ≤ 40 gcd(m,9). These exclude 58 sizes. The remaining sizes, 25 and 35, have exact unrestricted coupled infeasibility certificates in the Phase 15 archive. These two trees were replayed, with 67 and 5 nodes respectively.</p>
+<h2 id="what-each-direction-depends-on">What each direction depends on</h2>
+<p>At size 5, the repeated-prime descent follows from divisibility of the products of corresponding layer sizes by 5. Primality forces one side into a single residue class, permitting a one-prime descent with its tiling lift. At order 10 a 5-point spectral set has no antipodal pair, since five signs cannot sum to zero. It therefore contains one representative of each class modulo 5, and the shifts 0 and 5 tile the 10-cycle.</p>
+<p>The size-20 route uses the lab's projection candidate at exponent two. The general odd-prime-power extension and the general prime-cardinality corollary are unnecessary for this ledger. The size-30 route uses the 46 direct-support exclusions, the Galois rank and rank-one constraints and nonprimitive descent. At order 180 it uses the earlier proof candidate. At order 120 the index is four. At order 72 the binary tree bound caps the size at 18. The five-layer balance and common-spectrum arguments are independent of this route.</p>
+<p>For the reverse implication, let A and B tile the 360-cycle. Their cardinalities multiply to 360. Put 2 and 3 first in Łaba–Londner Corollary 6.2. The remaining prime 5 divides at most one factor size, so both satisfy (T2). The tiling identity at prime-power roots, followed by evaluation of the corresponding cyclotomic factors at 1, gives (T1). Malikiosis Theorem 3.5(II) gives a spectrum.</p>
+<h2 id="references-for-review">References for review</h2>
+<ul>
+<li><a href="https://arxiv.org/html/2610.02218v1">Tan–Zhang, Theorem 2.3, preprint</a></li>
+<li><a href="https://doi.org/10.2140/apde.2020.13.765">Kiss–Malikiosis–Somlai–Vizer, theorem for orders pⁿq²</a></li>
+<li><a href="https://arxiv.org/abs/1612.01328">Malikiosis–Kolountzakis, theorem for orders pⁿq</a></li>
+<li><a href="https://doi.org/10.1017/fmp.2022.3">Łaba–Londner, Corollary 6.2</a></li>
+<li><a href="https://doi.org/10.1017/fms.2022.14">Malikiosis, Theorem 3.5(II)</a></li>
+<li>Prime-power index argument, Phase 15 rank lemma, Phase 16 certificates and descent, Phase 18 size 60, Phase 18 odd-square projection.</li>
+</ul>
+</main></body></html>
