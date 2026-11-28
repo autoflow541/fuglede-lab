@@ -68,7 +68,7 @@ def constraints(n,m,case=None):
             if lower:row([(off+j,-1) for j,e in enumerate(ds) if d%e==0],-lower)
     if case is None:row([(j,-j) for j in range(h)]+[(h+j,j) for j in range(h)],0)
     elif n==180 and ((case=='unbalanced_5' and m in (5,10,15,30)) or (case=='mixed_primary_layers' and m in (10,15)) or (isinstance(case,str) and case.startswith('bad_layer_support:') and m in (10,15,30)) or (isinstance(case,str) and case.startswith('projected_bad_support:') and m in (2,3,4,6,9,12,18))):row([],0)
-    elif isinstance(case,str) and case.startswith(('direct_support:','quotient_support:','bounded_direct_support:','bounded_quotient_support:','primitive_direct_support:','primitive_quotient_support:','bounded_bad_signature:','primitive_bad_signature:','ranked_bad_signature:','conditioned_bad_signature:','ranked_direct_support:','ranked_unbalanced_5:','ranked_balanced_support:')):row([],0)
+    elif isinstance(case,str) and case.startswith(('direct_support:','quotient_support:','bounded_direct_support:','bounded_quotient_support:','primitive_direct_support:','primitive_quotient_support:','bounded_bad_signature:','primitive_bad_signature:','ranked_bad_signature:','conditioned_bad_signature:','ranked_direct_support:','ranked_unbalanced_5:','ranked_balanced_support:','rankone_direct_support:','rankone_unbalanced_5:','rankone_balanced_support:')):row([],0)
     else:raise ValueError('Unrecognized proof case')
     for i,v in enumerate(bounds):row([(i,1)],v)
     if case=='unbalanced_5':
@@ -88,8 +88,8 @@ def constraints(n,m,case=None):
         z=tuple(map(int,case.split(':',1)[1].split(',')))
         if not z or z!=tuple(sorted(set(z))) or any(d<2 or 36%d for d in z):raise ValueError('Invalid projected support')
         for d in z:row([(2*h+ds.index(d),-1),(2*h+ds.index(5*d),-1)],-1)
-    elif isinstance(case,str) and case.startswith(('direct_support:','quotient_support:','bounded_direct_support:','bounded_quotient_support:','primitive_direct_support:','primitive_quotient_support:','bounded_bad_signature:','primitive_bad_signature:','ranked_bad_signature:','conditioned_bad_signature:','ranked_direct_support:','ranked_unbalanced_5:','ranked_balanced_support:')):
-        mode,raw_h,raw_z=case.split(':');conditioned=mode.startswith('conditioned_');ranked=mode.startswith('ranked_') or conditioned;primitive=mode.startswith('primitive_') or ranked;bounded=mode.startswith('bounded_') or primitive;mode=mode.removeprefix('bounded_').removeprefix('primitive_').removeprefix('ranked_').removeprefix('conditioned_');group=int(raw_h);z=tuple(map(int,raw_z.split(',')))
+    elif isinstance(case,str) and case.startswith(('direct_support:','quotient_support:','bounded_direct_support:','bounded_quotient_support:','primitive_direct_support:','primitive_quotient_support:','bounded_bad_signature:','primitive_bad_signature:','ranked_bad_signature:','conditioned_bad_signature:','ranked_direct_support:','ranked_unbalanced_5:','ranked_balanced_support:','rankone_direct_support:','rankone_unbalanced_5:','rankone_balanced_support:')):
+        mode,raw_h,raw_z=case.split(':');conditioned=mode.startswith('conditioned_');rankone=mode.startswith('rankone_');ranked=mode.startswith('ranked_') or conditioned or rankone;primitive=mode.startswith('primitive_') or ranked;bounded=mode.startswith('bounded_') or primitive;mode=mode.removeprefix('bounded_').removeprefix('primitive_').removeprefix('ranked_').removeprefix('conditioned_').removeprefix('rankone_');group=int(raw_h);z=tuple(map(int,raw_z.split(',')))
         if group<2 or n%group or not z or z!=tuple(sorted(set(z))) or any(d<2 or group%d for d in z):raise ValueError('Invalid support')
         if mode=='bad_signature':
             if group!=n:raise ValueError('Signature must use the full group')
@@ -140,10 +140,15 @@ def constraints(n,m,case=None):
             from rank_profiles import inequalities,conditioned_inequalities
             for p,e,w,low in (conditioned_inequalities(m,z) if conditioned else inequalities(m)):
                 row([(s*h+j,-w[s*(e-1)+r-1]) for s in (0,1) for r in range(1,e) for j,d in enumerate(ds) if (n//p**r)%d==0],-low)
+        if rankone:
+            if (n,m)!=(360,30):raise ValueError('Rank-one model is configured for N360,m30')
+            from rankone_bounds import inequalities as rankone_inequalities
+            for side,w,low in rankone_inequalities():
+                row([(s*h+j,-coef) for s,r,coef in ((0,2,w[0]),(0,4,w[1]),(1,2,w[2]),(1,4,w[3]),(side,6,w[4]),(side,10,w[4])) for j,d in enumerate(ds) if (n//r)%d==0],-low)
     return A,B
 
 def layer_split_rows(n,m,case,split):
-    if n!=360 or not isinstance(case,str) or not case.startswith(('ranked_bad_signature:','conditioned_bad_signature:','ranked_direct_support:','ranked_unbalanced_5:','ranked_balanced_support:')):raise ValueError('Invalid layer split case')
+    if n!=360 or not isinstance(case,str) or not case.startswith(('ranked_bad_signature:','conditioned_bad_signature:','ranked_direct_support:','ranked_unbalanced_5:','ranked_balanced_support:','rankone_direct_support:','rankone_unbalanced_5:','rankone_balanced_support:')):raise ValueError('Invalid layer split case')
     if len(split)!=5 or any(type(x)!=int for x in split):raise ValueError('Invalid layer split fields')
     p,side,depth,lo,hi=split;e=exponent(n,p) if p in (2,3) else 0
     if side not in (0,1) or not 1<=depth<e or lo>=hi:raise ValueError('Invalid split bounds')
