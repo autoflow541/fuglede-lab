@@ -21,8 +21,8 @@ def initial(n,m,case=None):
     ds,a,b,hi=model(n,m);k=len(hi);a=[list(row) for row in a];b=list(b);base=len(a)
     for j,h in enumerate(hi):
         row=[0]*k;row[j]=1;a.append(row);b.append(h)
-    if case is not None and case.startswith(('direct_support:','quotient_support:','bounded_direct_support:','bounded_quotient_support:','primitive_direct_support:','primitive_quotient_support:','bounded_bad_signature:','primitive_bad_signature:','ranked_bad_signature:')):
-        mode,raw_h,raw_z=case.split(':');ranked=mode.startswith('ranked_');primitive=mode.startswith('primitive_') or ranked;bounded=mode.startswith('bounded_') or primitive;mode=mode.removeprefix('bounded_').removeprefix('primitive_').removeprefix('ranked_');h=int(raw_h);z=tuple(map(int,raw_z.split(',')))
+    if case is not None and case.startswith(('direct_support:','quotient_support:','bounded_direct_support:','bounded_quotient_support:','primitive_direct_support:','primitive_quotient_support:','bounded_bad_signature:','primitive_bad_signature:','ranked_bad_signature:','conditioned_bad_signature:','ranked_direct_support:','ranked_unbalanced_5:','ranked_balanced_support:')):
+        mode,raw_h,raw_z=case.split(':');conditioned=mode.startswith('conditioned_');ranked=mode.startswith('ranked_') or conditioned;primitive=mode.startswith('primitive_') or ranked;bounded=mode.startswith('bounded_') or primitive;mode=mode.removeprefix('bounded_').removeprefix('primitive_').removeprefix('ranked_').removeprefix('conditioned_');h=int(raw_h);z=tuple(map(int,raw_z.split(',')))
         if h<2 or n%h or not z or z!=tuple(sorted(set(z))) or any(d<2 or h%d for d in z):raise ValueError('Invalid support')
         a[base-1]=[0]*k;b[base-1]=0
         if mode=='bad_signature':
@@ -35,11 +35,22 @@ def initial(n,m,case=None):
                 row=[0]*k
                 for j,e in enumerate(ds):row[j]=-2*ramanujan(d,n//e)
                 a.append(row);b.append((m-1)*totient(d))
+        elif mode=='unbalanced_5':
+            if n!=360 or h!=n or z!=(5,) or m%5:raise ValueError('Invalid balance case')
+            row=[0]*k
+            for j,d in enumerate(ds):row[j]=-2*ramanujan(5,n//d)
+            a.append(row);b.append(4*m-10)
         else:
+            if mode=='balanced_support':
+                if n!=360 or h!=72 or m%5:raise ValueError('Invalid balanced support')
+                for side in (0,1):
+                    row=[0]*k
+                    for j,d in enumerate(ds):row[side*len(ds)+j]=2*ramanujan(5,n//d)
+                    a.append(row);b.append(-4*m)
             for d in z:
                 row=[0]*k
                 for e in ds:
-                    if (mode=='direct_support' and e==d) or (mode=='quotient_support' and e//math.gcd(e,n//h)==d):row[2*len(ds)+ds.index(e)]=-1
+                    if (mode in ('direct_support','balanced_support') and e==d) or (mode=='quotient_support' and e//math.gcd(e,n//h)==d):row[2*len(ds)+ds.index(e)]=-1
                 a.append(row);b.append(-1)
         if bounded:
             from screen import factors
@@ -89,8 +100,8 @@ def initial(n,m,case=None):
                             a.append(row);b.append(-low)
         if ranked:
             if n!=360 or m not in (10,15,20,30,60):raise ValueError('Rank profiles only configured for N360')
-            from rank_profiles import inequalities
-            for p,e,w,low in inequalities(m):
+            from rank_profiles import inequalities,conditioned_inequalities
+            for p,e,w,low in (conditioned_inequalities(m,z) if conditioned else inequalities(m)):
                 row=[0]*k
                 for s in (0,1):
                     for r in range(1,e):
@@ -178,19 +189,56 @@ def branch_row(k,j,cut,upper):
     return a,cut if upper else -cut-1
 
 
-def prove(n,m,node_limit=10000,seconds=30,case=None):
+def prove(n,m,node_limit=10000,seconds=30,case=None,profile_branch=False):
     ds,root_a,root_b,hi,base=initial(n,m,case);k=len(hi);h=len(ds);start=time.monotonic();nodes=0;leaves=0;unknown_reason=None
+    profile_forms=[]
+    if profile_branch:
+        if n!=360 or not case or not case.startswith(('ranked_bad_signature:','conditioned_bad_signature:','ranked_direct_support:','ranked_unbalanced_5:','ranked_balanced_support:')):raise ValueError('Profile branching requires ranked N360 case')
+        from rank_profiles import joint_points,conditioned_points
+        for p,e in ((2,3),(3,2)):
+            pts=conditioned_points(m,p,e,tuple(map(int,case.split(':')[2].split(',')))) if case.startswith('conditioned_') else joint_points(m,p,e,True)
+            for side in (0,1):
+                for depth in range(1,e):
+                    values=sorted({q[side*(e-1)+depth-1] for q in pts})
+                    row=[int(side*h<=j<(side+1)*h and (n//p**depth)%ds[j%h]==0) for j in range(k)]
+                    profile_forms.append((p,side,depth,row,values))
     def rec(a,b):
         nonlocal nodes,leaves,unknown_reason
         if nodes>=node_limit or time.monotonic()-start>=seconds:unknown_reason="budget";return None
         nodes+=1
         r=linprog(np.zeros(k),A_ub=csr_matrix(a),b_ub=b,bounds=(0,None),method='highs',options={'time_limit':max(.01,seconds-(time.monotonic()-start)),'primal_feasibility_tolerance':1e-9,'dual_feasibility_tolerance':1e-9})
-        if r.status==2:
+        if r.status in (2,4):
             cert=farkas(a,b,base,k)
-            if cert is None:unknown_reason="farkas_reconstruction";return None
-            leaves+=1;return {'farkas':cert}
+            if cert is not None:
+                leaves+=1;return {'farkas':cert}
+            # A numerical LP failure is not an exclusion. Retry the identical
+            # system with positive row scaling and another LP algorithm.
+            scales=np.asarray([max(1,abs(v),max(map(abs,row))) for row,v in zip(a,b)],dtype=float)
+            scaled=csr_matrix(np.asarray(a,dtype=float)/scales[:,None]);rhs=np.asarray(b,dtype=float)/scales
+            for method in ('highs-ds','highs-ipm'):
+                if time.monotonic()-start>=seconds:break
+                rr=linprog(np.zeros(k),A_ub=scaled,b_ub=rhs,bounds=(0,None),method=method,options={'time_limit':max(.01,seconds-(time.monotonic()-start)),'primal_feasibility_tolerance':1e-8,'dual_feasibility_tolerance':1e-8})
+                if rr.success:r=rr;break
+            if not r.success:unknown_reason="farkas_reconstruction_or_numerical_LP_failure";return None
         if not r.success:unknown_reason=f"LP_status_{r.status}: {r.message}";return None
         x=r.x
+        # Exact disjunction: a real spectral pair's within-layer count belongs
+        # to the finite projection of compatible integer occupancy profiles.
+        gaps=[]
+        for p,side,depth,row,values in profile_forms:
+            v=sum(c*t for c,t in zip(row,x))
+            from bisect import bisect_left
+            i=bisect_left(values,v)
+            if i and i<len(values) and values[i-1]+1e-6<v<values[i]-1e-6:
+                lo,hi_gap=values[i-1],values[i]
+                gaps.append((min(v-lo,hi_gap-v)/(len(values)**.5),p,side,depth,lo,hi_gap,row))
+        if gaps:
+            _,p,side,depth,lo,hi_gap,row=max(gaps)
+            left=rec(a+[row],b+[lo])
+            if left is None or 'feasible' in left:return left
+            right=rec(a+[[-u for u in row]],b+[-hi_gap])
+            if right is None or 'feasible' in right:return right
+            return {'layer_split':[p,side,depth,lo,hi_gap],'le':left,'gt':right}
         # Branch on the positive-difference indicator of the largest conflicting
         # Fourier energy first, rather than branching arbitrarily on counts.
         choices=[]
@@ -230,6 +278,10 @@ def verify(report):
         n,m=report['n'],report['m'];ds,a,b,hi,base=initial(n,m,report.get('case'));k=len(hi)
         def rec(node,a,b):
             if 'farkas' in node:return verify_leaf(a,b,node['farkas'])
+            if 'layer_split' in node:
+                from verify_coupled_certificates import layer_split_rows
+                l,bl,r,br=layer_split_rows(n,m,report.get('case'),node['layer_split'])
+                return rec(node['le'],a+[l],b+[bl]) and rec(node['gt'],a+[r],b+[br])
             j,cut=node['j'],node['cut']
             if type(j)!=int or type(cut)!=int or not 0<=j<k:return False
             l,bl=branch_row(k,j,cut,True);r,br=branch_row(k,j,cut,False)

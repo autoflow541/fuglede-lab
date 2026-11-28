@@ -28,12 +28,12 @@ def maximal_bad(n,m):
             if sum(x!=1 for x in c)>1:raw.add(base-{math.prod(c)})
     return sorted(tuple(sorted(s)) for s in raw if not any(s<t for t in raw))
 
-def case_name(z,primitive=False,ranked=False):return ('ranked' if ranked else 'primitive' if primitive else 'bounded')+'_bad_signature:360:'+','.join(map(str,z))
+def case_name(z,primitive=False,ranked=False,conditioned=False):return ('conditioned' if conditioned else 'ranked' if ranked else 'primitive' if primitive else 'bounded')+'_bad_signature:360:'+','.join(map(str,z))
 
 def worker(task):
-    m,case,seconds=task
+    m,case,seconds,profile_branch=task
     from coupled_proof import prove
-    r=prove(N,m,100000,seconds,case)
+    r=prove(N,m,100000,seconds,case,profile_branch=profile_branch)
     if r['state']=='certified_infeasible':assert verify(r)
     return r
 
@@ -65,19 +65,19 @@ def summarize(results):
     rows={}
     for m in SIZES:
         masks=maximal_bad(N,m);full=sum((m,case_name(z)) in checked for z in masks)
-        prim=sum((m,case_name(z,True)) in checked or (m,case_name(z,ranked=True)) in checked or (m,case_name(z)) in checked for z in masks)
+        prim=sum((m,case_name(z,True)) in checked or (m,case_name(z,ranked=True)) in checked or (m,case_name(z,conditioned=True)) in checked or (m,case_name(z)) in checked for z in masks)
         rows[str(m)]={'maximal_bad_signatures':len(masks),'unconditional_exclusions':full,'primitive_exclusions_including_unconditional':prim,'unconditional_unresolved':len(masks)-full,'primitive_unresolved':len(masks)-prim}
     return {'n':N,'coverage':rows,'attempt_states':dict(collections.Counter(states)), 'all_five_unconditionally_complete':all(not v['unconditional_unresolved'] for v in rows.values()),'all_five_primitive_complete':all(not v['primitive_unresolved'] for v in rows.values())}
 
 if __name__=='__main__':
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--seconds',type=float,default=8);p.add_argument('--workers',type=int,default=6);p.add_argument('--output',type=Path,required=True);p.add_argument('--primitive',action='store_true');p.add_argument('--ranked',action='store_true');p.add_argument('--delsarte',action='store_true');p.add_argument('--verify',action='store_true');p.add_argument('--sizes',nargs='+',type=int,default=list(SIZES));a=p.parse_args()
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('--seconds',type=float,default=8);p.add_argument('--workers',type=int,default=6);p.add_argument('--output',type=Path,required=True);p.add_argument('--primitive',action='store_true');p.add_argument('--ranked',action='store_true');p.add_argument('--profile-branch',action='store_true');p.add_argument('--conditioned',action='store_true');p.add_argument('--delsarte',action='store_true');p.add_argument('--verify',action='store_true');p.add_argument('--sizes',nargs='+',type=int,default=list(SIZES));a=p.parse_args()
     old=read(a.output) if a.output.exists() else []
     if a.verify:print(json.dumps(summarize(old),indent=2));raise SystemExit
     if a.delsarte:
         with a.output.open('a',encoding='utf8') as f:
             for r in delsarte_cases():f.write(json.dumps(r,separators=(',',':'))+'\n');old.append(r)
     done={(r['m'],r['case']) for r in old if (r['state']=='certified_infeasible' and verify(r)) or (r['state']=='delsarte_excluded' and verify_delsarte(r))}
-    jobs=[(m,case_name(z,a.primitive,a.ranked),a.seconds) for m in a.sizes for z in maximal_bad(N,m) if (m,case_name(z,a.primitive,a.ranked)) not in done and (m,case_name(z)) not in done and not (a.ranked and (m,case_name(z,True)) in done)]
+    jobs=[(m,case_name(z,a.primitive,a.ranked,a.conditioned),a.seconds,a.profile_branch) for m in a.sizes for z in maximal_bad(N,m) if (m,case_name(z,a.primitive,a.ranked,a.conditioned)) not in done and (m,case_name(z)) not in done and not ((a.ranked or a.conditioned) and (m,case_name(z,True)) in done) and not (a.conditioned and (m,case_name(z,ranked=True)) in done)]
     print('Cases to test:',len(jobs),flush=True)
     with ProcessPoolExecutor(max_workers=a.workers) as pool,a.output.open('a',encoding='utf8') as f:
         for future in as_completed([pool.submit(worker,t) for t in jobs]):
